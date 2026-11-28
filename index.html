@@ -1143,10 +1143,66 @@ function gpsDistFt(idA, idB) {
   return distAndBearing(a.lat, a.lon, b.lat, b.lon).feet;
 }
 
-// Optimize an array of stop IDs from startId -> ... -> endId (nearest-neighbor + 2-opt) so you NEVER zigzag!
+// Joint Showtime + Queue-Wait + Walking-Distance Optimizer (nearest-neighbor + 2-opt + single-stop relocation)
+// Automatically slots nearby rides before timed shows so you don't sit idle 35m waiting OR zigzag across the park!
 function optimizePath(startId, middleIds, endId) {
   if (middleIds.length <= 1) return [...middleIds];
-  // Nearest-neighbor seed starting from startId
+
+  // Determine clock right after leaving startId
+  let baseStart = state.anchorTime;
+  if (startId && STOP_BY_ID[startId]) {
+    const s0 = STOP_BY_ID[startId];
+    const w0 = (state.wait && state.wait[startId] !== undefined) ? state.wait[startId] : estWaitFor(startId, baseStart);
+    const d0 = (state.dur[startId] && ((state.wait && state.wait[startId] !== undefined) || state.dur[startId] !== s0.defaultDur))
+      ? state.dur[startId]
+      : (w0 > 0 ? (w0 + rideTimeFor(s0)) : s0.defaultDur);
+    baseStart += d0;
+  }
+
+  function totalCost(arr) {
+    let walkFt = 0, penalty = 0;
+    let clock = baseStart;
+    let prev = startId;
+
+    for (let i = 0; i < arr.length; i++) {
+      const id = arr[i], s = STOP_BY_ID[id];
+      if (prev) {
+        const ft = gpsDistFt(prev, id);
+        walkFt += ft;
+        clock += Math.min(12, Math.max(1, Math.round((ft * 1.25) / 220)));
+      }
+      const hasManual = (state.wait && state.wait[id] !== undefined);
+      const estW = estWaitFor(id, clock);
+      const d = (state.dur[id] && (hasManual || state.dur[id] !== s.defaultDur))
+        ? state.dur[id]
+        : (estW > 0 ? (estW + rideTimeFor(s)) : s.defaultDur);
+      // Small preference for lower estimated queue times (e.g. Train/Santa after 8 PM)
+      penalty += (hasManual ? state.wait[id] : estW) * 18;
+
+      let dep = clock + d;
+      if (s.shows && s.shows.length && s.shows[0].times && s.shows[0].times.length) {
+        const showDur = (id === "otannenbaum") ? 10 : 25;
+        const hit = s.shows[0].times.find(t => t >= clock - 5);
+        if (hit !== undefined) {
+          const wait = Math.max(0, hit - clock);
+          const idealMaxWait = (id === "festhaus") ? 35 : 15;
+          if (wait > idealMaxWait) penalty += (wait - idealMaxWait) * 140; // strongly avoid dead pre-show waiting!
+          if (wait <= 90) dep = Math.max(dep, hit + showDur);
+        } else {
+          penalty += 14000; // strongly avoid missing the last show of the night!
+        }
+      }
+      clock = dep;
+      prev = id;
+    }
+    if (endId && prev) {
+      walkFt += gpsDistFt(prev, endId);
+    }
+    if (clock > PARK_CLOSE) penalty += (clock - PARK_CLOSE) * 200;
+    return walkFt + penalty;
+  }
+
+  // Seed with nearest-neighbor walk
   const rem = new Set(middleIds);
   const path = [];
   let cur = startId;
@@ -1156,29 +1212,33 @@ function optimizePath(startId, middleIds, endId) {
       const d = cur ? gpsDistFt(cur, id) : 0;
       if (d < bestD) { bestD = d; best = id; }
     }
-    path.push(best);
-    rem.delete(best);
-    cur = best;
+    path.push(best); rem.delete(best); cur = best;
   }
-  // 2-opt refinement minimizing total walk distance (start -> path[0..n-1] -> end)
-  function totalCost(arr) {
-    let c = 0;
-    if (startId && arr.length) c += gpsDistFt(startId, arr[0]);
-    for (let i = 0; i < arr.length - 1; i++) c += gpsDistFt(arr[i], arr[i + 1]);
-    if (endId && arr.length) c += gpsDistFt(arr[arr.length - 1], endId);
-    return c;
-  }
+
+  // Refine with 2-opt reversals AND single-stop relocations (moves shows/rides into exact showtime slots!)
+  let bestScore = totalCost(path);
   let improved = true, guard = 0;
   while (improved && guard++ < 40) {
     improved = false;
+    // 1. 2-opt swaps
     for (let i = 0; i < path.length - 1; i++) {
       for (let j = i + 1; j < path.length; j++) {
         const cand = [...path.slice(0, i), ...path.slice(i, j + 1).reverse(), ...path.slice(j + 1)];
-        if (totalCost(cand) + 15 < totalCost(path)) {
-          path.splice(0, path.length, ...cand);
-          improved = true;
-        }
+        const sc = totalCost(cand);
+        if (sc + 10 < bestScore) { path.splice(0, path.length, ...cand); bestScore = sc; improved = true; }
       }
+    }
+    // 2. Single-stop relocation (Or-opt-1)
+    for (let i = 0; i < path.length; i++) {
+      const item = path[i];
+      const without = [...path.slice(0, i), ...path.slice(i + 1)];
+      for (let j = 0; j <= without.length; j++) {
+        if (j === i) continue;
+        const cand = [...without.slice(0, j), item, ...without.slice(j)];
+        const sc = totalCost(cand);
+        if (sc + 10 < bestScore) { path.splice(0, path.length, ...cand); bestScore = sc; improved = true; break; }
+      }
+      if (improved) break;
     }
   }
   return path;
