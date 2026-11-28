@@ -3,13 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Christmas Town · Live Plan</title>
+<title>Christmas Town · Ride-by-Ride Plan</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html {
-    color-scheme: dark;
-    accent-color: #e5a93c;
-  }
+  html { color-scheme: dark; accent-color: #e5a93c; }
   ::selection { background: rgba(229,169,60,0.3); color: #fff; }
   body {
     font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif);
@@ -28,150 +25,59 @@
     padding: 14px 14px 28px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
-  /* Header: single calm strip */
   .header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border, rgba(255,255,255,0.09));
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border, rgba(255,255,255,0.09));
   }
-  .title-wrap h1 {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--foreground, #f8fafc);
-  }
-  .subtitle {
-    font-size: 13px;
-    color: var(--muted-foreground, #8e9aaf);
-    margin-top: 2px;
-  }
+  .title-wrap h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--foreground, #f8fafc); }
+  .subtitle { font-size: 13px; color: var(--muted-foreground, #8e9aaf); margin-top: 2px; }
   .subtitle strong { color: var(--foreground, #f2f4f8); font-weight: 600; }
   .subtitle .warn { color: #f87171; }
 
-  .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
   .pill-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 34px;
-    padding: 0 12px;
-    border-radius: 999px;
-    border: 1px solid var(--border, rgba(255,255,255,0.12));
-    background: var(--card, #141922);
-    color: var(--foreground, #e2e8f0);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
+    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+    border-radius: 999px; border: 1px solid var(--border, rgba(255,255,255,0.12));
+    background: var(--card, #141922); color: var(--foreground, #e2e8f0);
+    font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
-  .pill-btn:hover {
-    background: var(--accent, #1e2634);
-    color: var(--accent-foreground, #ffffff);
-  }
-  .pill-btn.active {
-    background: rgba(229,169,60,0.16);
-    border-color: rgba(229,169,60,0.55);
-    color: #f6cc78;
-  }
-  .pill-btn.gps-live {
-    background: rgba(52,211,153,0.15);
-    border-color: rgba(52,211,153,0.5);
-    color: #6ee7b7;
-  }
+  .pill-btn:hover { background: var(--accent, #1e2634); color: #fff; }
+  .pill-btn.active { background: rgba(229,169,60,0.16); border-color: rgba(229,169,60,0.55); color: #f6cc78; }
+  .pill-btn.gps-live { background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.5); color: #6ee7b7; }
   .ico { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-  /* Inline collapsible Meal Plan Drawer (hidden until tapped) */
   .meal-drawer {
-    display: none;
-    flex-direction: column;
-    gap: 10px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--card, #141922);
-    border: 1px solid var(--border, rgba(255,255,255,0.1));
+    display: none; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 12px;
+    background: var(--card, #141922); border: 1px solid var(--border, rgba(255,255,255,0.1));
   }
   .meal-drawer.open { display: flex; }
-  .meal-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .meal-input-grp {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--muted-foreground, #94a3b8);
-  }
+  .meal-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .meal-input-grp { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted-foreground, #94a3b8); }
   .time-in {
-    height: 32px;
-    padding: 0 8px;
-    border-radius: 8px;
-    border: 1px solid var(--border, rgba(255,255,255,0.16));
-    background: var(--background, #0c0f14);
-    color: var(--foreground, #f8fafc);
-    font-size: 13px;
-    font-weight: 600;
+    height: 32px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--border, rgba(255,255,255,0.16));
+    background: var(--background, #0c0f14); color: var(--foreground, #f8fafc); font-size: 13px; font-weight: 600;
   }
-  .meal-plan-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 12.5px;
-  }
+  .meal-plan-list { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; }
   .meal-stop-tag {
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: rgba(52,211,153,0.1);
-    color: #6ee7b7;
-    cursor: pointer;
-    border: 1px solid rgba(52,211,153,0.22);
+    padding: 4px 10px; border-radius: 8px; background: rgba(52,211,153,0.1);
+    color: #6ee7b7; cursor: pointer; border: 1px solid rgba(52,211,153,0.22);
   }
-  .meal-stop-tag.late {
-    background: rgba(229,169,60,0.1);
-    color: #f6cc78;
-    border-color: rgba(229,169,60,0.25);
-  }
+  .meal-stop-tag.late { background: rgba(229,169,60,0.1); color: #f6cc78; border-color: rgba(229,169,60,0.25); }
 
-  /* GPS Status Line (only shown when GPS active or errored) */
   .gps-line {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 10px;
-    background: var(--card, #141922);
-    border: 1px solid var(--border, rgba(255,255,255,0.1));
-    font-size: 12.5px;
-    color: var(--muted-foreground, #cbd5e1);
+    display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 10px;
+    background: var(--card, #141922); border: 1px solid var(--border, rgba(255,255,255,0.1));
+    font-size: 12.5px; color: var(--muted-foreground, #cbd5e1);
   }
   .gps-line.show { display: flex; flex-wrap: wrap; }
 
-  /* Primary Next-Action Spotlight */
   .next-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: var(--card, #141922);
-    border: 1px solid rgba(229,169,60,0.32);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 16px; border-radius: 14px;
+    background: var(--card, #141922); border: 1px solid rgba(229,169,60,0.32);
     box-shadow: 0 8px 24px rgba(0,0,0,0.28);
   }
   .next-info { display: flex; flex-direction: column; gap: 3px; min-width: 200px; flex: 1; }
@@ -180,283 +86,117 @@
   .next-meta strong { color: #f6cc78; font-weight: 600; }
   .next-ctas { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .cta-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 38px;
-    padding: 0 15px;
-    border-radius: 10px;
-    background: #e5a93c;
-    color: #0c0f14;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 15px; border-radius: 10px;
+    background: #e5a93c; color: #0c0f14; font-size: 13px; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
   }
   .cta-primary:hover { background: #f0bc58; }
   .cta-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    height: 38px;
-    padding: 0 12px;
-    border-radius: 10px;
-    background: transparent;
-    border: 1px solid var(--border, rgba(255,255,255,0.14));
-    color: var(--foreground, #e2e8f0);
-    font-size: 12.5px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 12px; border-radius: 10px;
+    background: transparent; border: 1px solid var(--border, rgba(255,255,255,0.14));
+    color: var(--foreground, #e2e8f0); font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   .cta-ghost:hover { background: var(--accent, #1e2634); color: #fff; }
 
-  /* View Switcher (Map vs Schedule) */
   .view-tabs {
-    display: inline-flex;
-    align-self: flex-start;
-    padding: 3px;
-    border-radius: 10px;
-    background: var(--card, #141922);
-    border: 1px solid var(--border, rgba(255,255,255,0.09));
-    gap: 2px;
+    display: inline-flex; align-self: flex-start; padding: 3px; border-radius: 10px;
+    background: var(--card, #141922); border: 1px solid var(--border, rgba(255,255,255,0.09)); gap: 2px;
   }
   .vtab {
-    border: none;
-    background: transparent;
-    color: var(--muted-foreground, #8e9aaf);
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 6px 14px;
-    border-radius: 7px;
-    cursor: pointer;
+    border: none; background: transparent; color: var(--muted-foreground, #8e9aaf);
+    font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 7px; cursor: pointer;
   }
-  .vtab.active {
-    background: var(--muted, #232b3a);
-    color: var(--foreground, #ffffff);
-  }
+  .vtab.active { background: var(--muted, #232b3a); color: var(--foreground, #ffffff); }
 
-  /* Quiet Retina Vector Map */
   .map-wrap {
-    position: relative;
-    padding: 8px;
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--card, #141922);
-    border: 1px solid var(--border, rgba(255,255,255,0.09));
+    position: relative; padding: 8px; border-radius: 14px; overflow: hidden;
+    background: var(--card, #141922); border: 1px solid var(--border, rgba(255,255,255,0.09));
   }
   .map-wrap.hidden { display: none; }
   .viewport {
-    width: 100%;
-    aspect-ratio: 1200 / 820;
-    max-height: 480px;
-    border-radius: 9px;
-    overflow: hidden;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
+    width: 100%; aspect-ratio: 1200 / 820; max-height: 460px; border-radius: 9px; overflow: hidden;
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
   }
   .viewport.dragging { cursor: grabbing; }
   svg#vecMap { width: 100%; height: 100%; display: block; background: #0c0f14; }
   .map-ctrl {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    display: flex;
-    flex-direction: column;
-    background: rgba(12,15,20,0.88);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 10px;
-    overflow: hidden;
+    position: absolute; top: 18px; right: 18px; display: flex; flex-direction: column;
+    background: rgba(12,15,20,0.88); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; overflow: hidden;
     box-shadow: 0 6px 18px rgba(0,0,0,0.35);
   }
   .map-ctrl button {
-    width: 36px;
-    height: 34px;
-    border: none;
-    background: transparent;
-    color: #e2e8f0;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    width: 36px; height: 34px; border: none; background: transparent; color: #e2e8f0;
+    font-size: 14px; font-weight: 600; cursor: pointer; border-bottom: 1px solid rgba(255,255,255,0.08);
   }
   .map-ctrl button:last-child { border-bottom: none; font-size: 11px; }
   .map-ctrl button:hover { background: rgba(255,255,255,0.08); }
   .map-wc-toggle {
-    position: absolute;
-    bottom: 18px;
-    left: 18px;
-    height: 28px;
-    padding: 0 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(12,15,20,0.86);
-    color: #cbd5e1;
-    font-size: 11.5px;
-    font-weight: 600;
-    cursor: pointer;
+    position: absolute; bottom: 18px; left: 18px; height: 28px; padding: 0 10px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14); background: rgba(12,15,20,0.86); color: #cbd5e1;
+    font-size: 11.5px; font-weight: 600; cursor: pointer;
   }
   .map-wc-toggle.on { border-color: #e5a93c; color: #f6cc78; }
 
-  /* Distilled Vertical Timeline (No heavy cards!) */
-  .timeline {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--border, rgba(255,255,255,0.08));
-  }
+  /* Distilled Ride-by-Ride Timeline */
+  .timeline { display: flex; flex-direction: column; border-top: 1px solid var(--border, rgba(255,255,255,0.08)); }
   .timeline.hidden { display: none; }
-  .stop-row {
-    border-bottom: 1px solid var(--border, rgba(255,255,255,0.08));
-    padding: 13px 4px;
-    transition: opacity 0.16s, background 0.16s;
-  }
+  .stop-row { border-bottom: 1px solid var(--border, rgba(255,255,255,0.08)); padding: 12px 4px; transition: opacity 0.16s; }
   .stop-row.is-at {
-    background: rgba(229,169,60,0.06);
-    margin: 0 -10px;
-    padding: 14px 14px;
-    border-radius: 12px;
-    border-bottom-color: transparent;
+    background: rgba(229,169,60,0.06); margin: 0 -10px; padding: 13px 14px; border-radius: 12px; border-bottom-color: transparent;
   }
-  .stop-row.is-done, .stop-row.is-skip { opacity: 0.42; }
+  .stop-row.is-done, .stop-row.is-skip { opacity: 0.4; }
   .stop-row.is-done .s-title, .stop-row.is-skip .s-title { text-decoration: line-through; }
 
-  .s-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .s-time {
-    width: 54px;
-    flex-shrink: 0;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--foreground, #f2f4f8);
-    text-align: right;
-  }
-  .s-time small {
-    display: block;
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--muted-foreground, #8a97ab);
-  }
+  .s-top { display: flex; align-items: center; gap: 11px; }
+  .s-time { width: 52px; flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--foreground, #f2f4f8); text-align: right; }
+  .s-time small { display: block; font-size: 11px; font-weight: 500; color: var(--muted-foreground, #8a97ab); }
   .s-dot {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11.5px;
-    font-weight: 700;
-    background: #1e2532;
-    color: #cbd5e1;
-    border: 1px solid rgba(255,255,255,0.14);
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; background: #1e2532; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.14);
   }
   .stop-row.is-at .s-dot { background: #e5a93c; color: #0c0f14; border-color: #e5a93c; }
   .stop-row.is-next .s-dot { border-color: #e5a93c; color: #f6cc78; }
   .stop-row.is-done .s-dot { background: rgba(52,211,153,0.18); border-color: #34d399; color: #6ee7b7; }
 
-  .s-main {
-    flex: 1;
-    min-width: 0;
-    cursor: pointer;
-  }
-  .s-title {
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--foreground, #f8fafc);
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
-  }
+  .s-main { flex: 1; min-width: 0; cursor: pointer; }
+  .s-title { font-size: 14px; font-weight: 600; color: var(--foreground, #f8fafc); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .s-tag {
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: rgba(229,169,60,0.16);
-    color: #f6cc78;
+    font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.07); color: #cbd5e1;
   }
+  .s-tag.gold { background: rgba(229,169,60,0.16); color: #f6cc78; }
   .s-tag.meal { background: rgba(52,211,153,0.15); color: #6ee7b7; }
-  .s-sub {
-    font-size: 12.5px;
-    color: var(--muted-foreground, #8e9aaf);
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .s-sub { font-size: 12.2px; color: var(--muted-foreground, #8e9aaf); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .s-quick {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+  .s-quick { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .q-btn {
-    height: 32px;
-    padding: 0 11px;
-    border-radius: 8px;
-    border: 1px solid var(--border, rgba(255,255,255,0.12));
-    background: transparent;
-    color: var(--muted-foreground, #cbd5e1);
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
+    height: 32px; padding: 0 10px; border-radius: 8px;
+    border: 1px solid var(--border, rgba(255,255,255,0.12)); background: transparent;
+    color: var(--muted-foreground, #cbd5e1); font-size: 12px; font-weight: 600; cursor: pointer;
   }
   .q-btn:hover { background: var(--accent, #1e2634); color: #fff; }
   .q-btn.primary { background: rgba(229,169,60,0.16); border-color: rgba(229,169,60,0.45); color: #f6cc78; }
-  .q-btn.done-on { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.45); color: #6ee7b7; }
 
-  /* Expanded Stop Detail (clean indentation, no nested boxes) */
   .s-detail {
-    display: none;
-    margin-top: 12px;
-    padding: 10px 0 2px 90px;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--muted-foreground, #b0bac9);
+    display: none; margin-top: 10px; padding: 8px 0 2px 87px;
+    flex-direction: column; gap: 8px; font-size: 13px; color: var(--muted-foreground, #b0bac9);
   }
   .stop-row.expanded .s-detail { display: flex; }
-  @media (max-width: 560px) {
-    .s-detail { padding-left: 0; }
-    .s-sub { white-space: normal; }
-  }
+  @media (max-width: 560px) { .s-detail { padding-left: 0; } .s-sub { white-space: normal; } }
   .d-line strong { color: var(--foreground, #f2f4f8); font-weight: 600; }
-  .d-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    padding-top: 4px;
-  }
+  .d-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 2px; }
   .d-link {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #f6cc78;
-    text-decoration: none;
-    padding: 5px 10px;
-    border-radius: 8px;
-    border: 1px solid rgba(229,169,60,0.3);
+    font-size: 12px; font-weight: 600; color: #f6cc78; text-decoration: none;
+    padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(229,169,60,0.3);
   }
   .d-link:hover { background: rgba(229,169,60,0.14); }
 
   .footer-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    color: var(--muted-foreground, #8a97ab);
-    padding-top: 4px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--muted-foreground, #8a97ab); padding-top: 4px;
   }
   .text-btn {
-    border: none; background: transparent; color: var(--muted-foreground, #8e9aaf);
+    border: none; background: transparent; color: var(--muted-foreground, #9aa6b8);
     font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
   }
   .text-btn:hover { color: #fff; }
@@ -470,7 +210,7 @@
 <div class="shell">
   <header class="header">
     <div class="title-wrap">
-      <h1>Christmas Town Plan</h1>
+      <h1>Christmas Town · Ride-by-Ride</h1>
       <div class="subtitle" id="subSummary">Est. exit <strong>--:--</strong></div>
     </div>
     <div class="top-actions">
@@ -519,7 +259,7 @@
           <marker id="arr-gold" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
             <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e5a93c" />
           </marker>
-          <marker id="arr-slate" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="3.8" markerHeight="3.8" orient="auto-start-reverse">
+          <marker id="arr-slate" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse">
             <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748b" />
           </marker>
         </defs>
@@ -949,7 +689,7 @@
   <main class="timeline" id="stopList"></main>
 
   <footer class="footer-bar">
-    <span>Park closes 10:00 PM · Tap any stop for walk steps &amp; rides</span>
+    <span>Closes 10:00 PM · Tap any ride for walk steps &amp; GPS</span>
     <span style="display:flex;gap:14px;">
       <button class="text-btn" onclick="syncNow()">Sync clock</button>
       <button class="text-btn" onclick="resetAll()">Reset</button>
@@ -958,11 +698,11 @@
 </div>
 
 <script>
-const STOPS = [{"id": "marcopolo", "num": 1, "lat": 37.233853, "lon": -76.644008, "zoom": 2.3, "title": "Marco Polo's Marketplace", "area": "Italy", "defaultDur": 25, "walkFromPrev": 0, "addSpot": "Marco Polo's", "steps": ["Watch 5:00 PM Queens of Christmas as lights turn on.", "Holiday Hills is done — head southwest across the Rhine bridge toward Oktoberfest (~4 min)."], "shows": [{"name": "Queens of Christmas", "times": [1020, 1170, 1260]}], "rides": "Holiday Hills already done", "food": "All-Day Dining here. Silk Road Bar outside: VBC Holiday Stout (7.0%), Free Verse (6.8%).", "x": 789.7, "y": 479.7}, {"id": "oktoberfest", "num": 2, "lat": 37.231625, "lon": -76.646302, "zoom": 2.5, "title": "O'Tannenbaum & Kid Rides", "area": "Oktoberfest", "defaultDur": 35, "walkFromPrev": 5, "addSpot": "Pretzels & Beer", "steps": ["Cross the Rhine bridge past Verbolten.", "Walk uphill past Pretzels & Beer to the 50-ft glowing tree."], "shows": [{"name": "O'Tannenbaum", "times": [1050, 1080, 1110, 1140, 1170, 1200, 1230, 1260, 1290]}], "rides": "Ages 3 & 5: Autobahn Jr., Roto Baron · 5yo only: Wirbelwind (40\"), Big Bad Wolf (42\") · Skip: DarKoaster/Verbolten (48\")", "food": "German Pretzels & Beer (All-Day Dining).", "x": 546.9, "y": 775.9}, {"id": "festhaus", "num": 3, "lat": 37.23136, "lon": -76.646473, "zoom": 2.7, "title": "Das Festhaus Warmup", "area": "Oktoberfest · Indoors", "defaultDur": 45, "walkFromPrev": 2, "addSpot": "Das Festhaus", "steps": ["Steps south of O'Tannenbaum — heated Bavarian dining hall.", "Brauhaus Craft Bier Room (30+ high-ABV taps) is inside along the back."], "shows": [{"name": "Christmas Town Live!", "times": [1140, 1230]}], "rides": "Heated indoor seating + stage show", "food": "All-Day Dining: pizza, kid meals, plated turkey dinner, hot cocoa.", "x": 528.8, "y": 811.2}, {"id": "northpole", "num": 4, "lat": 37.233125, "lon": -76.646392, "zoom": 2.6, "title": "Santa's Workshop & Carousel", "area": "North Pole", "defaultDur": 35, "walkFromPrev": 4, "addSpot": null, "steps": ["Walk north from Oktoberfest past DarKoaster through German Gifts.", "Santa's Workshop sits right beside Kinder Karussel & Land of the Dragons."], "shows": [{"name": "Santa's Workshop", "times": []}], "rides": "Ages 3 & 5: Kinder Karussel, Chug-a-Tug, Bug-a-Dug, Flutter Sputter, Germany Skyride", "food": "Funnel Cakes nearby (not on All-Day Dining).", "x": 537.3, "y": 576.5}, {"id": "train", "num": 5, "lat": 37.233056, "lon": -76.649181, "zoom": 2.5, "title": "Christmas Town Express", "area": "New France · Caribou Station", "defaultDur": 40, "walkFromPrev": 5, "addSpot": "Trapper's Smokehouse", "steps": ["From Santa's Workshop, cross the bridge west into New France.", "Walk uphill past Trapper's Smokehouse to Caribou Station (20-min ride)."], "shows": [], "rides": "Ages 3 & 5: Christmas Town Express (1.5-mi lights loop) · Skip: InvadR (46\"), Le Catapult (48\")", "food": "Trapper's Smokehouse right below station (All-Day Dining BBQ & kid mac).", "x": 242.1, "y": 585.7}, {"id": "france", "num": 6, "lat": 37.234164, "lon": -76.648667, "zoom": 2.6, "title": "Turkey Legs & Ice Show", "area": "France / New France Border", "defaultDur": 45, "walkFromPrev": 3, "addSpot": "Les Frites", "steps": ["Walk 3 min north from Caribou Station past Trapper's to Aquitaine Refreshments (Turkey Legs).", "Royal Palace Theatre ('Twas That Night ice show) is steps northwest."], "shows": [{"name": "'Twas That Night (Ice)", "times": [1110, 1200]}, {"name": "Merry Misfits", "times": [1155, 1245]}], "rides": "France Skyride (one-way shortcut to England)", "food": "Turkey Legs at Aquitaine Refreshments (separate purchase) · Les Frites (All-Day Dining).", "x": 296.5, "y": 438.4}, {"id": "ireland", "num": 7, "lat": 37.236059, "lon": -76.647994, "zoom": 2.5, "title": "Gloria! at Abbey Stone", "area": "Ireland · Indoors", "defaultDur": 30, "walkFromPrev": 4, "addSpot": null, "steps": ["Walk north out of France across the bridge past Finnegan's Flyer into Ireland.", "Abbey Stone Theatre is in the village center. Easy Skip if kids are tired."], "shows": [{"name": "Gloria! (Indoors)", "times": [1155, 1245]}], "rides": "Skip: Finnegan's Flyer (46\")", "food": "Grogan's Pub (indoors).", "x": 367.7, "y": 186.4}, {"id": "exit", "num": 8, "lat": 37.236238, "lon": -76.646058, "zoom": 2.3, "title": "Polar Peek & England Exit", "area": "Scotland / England", "defaultDur": 20, "walkFromPrev": 4, "addSpot": "Squire's Grille", "steps": ["Walk east from Ireland past Highland Stables into Scotland.", "Optional 2-min peek toward Pompeii to see Polar Pathway lit in dark, then straight out through England."], "shows": [{"name": "Scrooge No More! (Indoors)", "times": [1200, 1290]}], "rides": "Ages 3 & 5: Li'l Clydes (Scotland)", "food": "Squire's Grille (All-Day Dining, check ~9 PM close) & Sweet Shoppe hot cocoa.", "x": 572.7, "y": 162.6}];
-const ROUTES = {"marcopolo->oktoberfest": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [620.4, 663.1], [620.5, 673.7], [622.1, 684.5], [623.1, 693.9], [623.7, 701.9], [622.8, 710.4], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [546.9, 775.9]], "marcopolo->festhaus": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [620.4, 663.1], [620.5, 673.7], [622.1, 684.5], [623.1, 693.9], [623.7, 701.9], [622.8, 710.4], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [537.3, 776.6], [523.6, 783.9], [511.4, 792.2], [507.4, 797.4], [517.7, 805.5], [528.8, 811.2]], "marcopolo->northpole": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [608.8, 657.5], [600.5, 658.3], [594.3, 660.4], [589.3, 665.8], [587.5, 675.5], [581.5, 691.0], [573.9, 699.1], [552.6, 708.7], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [537.3, 576.5]], "marcopolo->train": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [608.8, 657.5], [600.5, 658.3], [594.3, 660.4], [589.3, 665.8], [587.5, 675.5], [581.5, 691.0], [573.9, 699.1], [552.6, 708.7], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "marcopolo->france": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [608.8, 657.5], [600.5, 658.3], [594.3, 660.4], [589.3, 665.8], [587.5, 675.5], [581.5, 691.0], [573.9, 699.1], [552.6, 708.7], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "marcopolo->ireland": [[789.7, 479.7], [780.4, 479.8], [784.4, 469.8], [797.9, 438.9], [807.3, 417.9], [809.7, 409.7], [812.2, 401.0], [822.4, 362.8], [828.2, 341.0], [837.1, 317.2], [841.4, 305.3], [844.8, 300.1], [850.2, 296.7], [860.8, 293.0], [865.2, 287.1], [865.0, 280.7], [861.0, 275.5], [826.2, 253.4], [823.9, 244.5], [822.5, 233.8], [814.7, 225.4], [806.5, 222.6], [796.1, 220.9], [763.0, 220.4], [756.5, 221.2], [745.4, 224.2], [732.2, 227.4], [723.7, 227.9], [713.4, 227.9], [702.1, 226.7], [683.1, 221.6], [675.6, 221.4], [669.4, 222.8], [657.7, 228.5], [644.1, 236.7], [638.7, 239.4], [630.6, 242.6], [615.6, 247.1], [605.8, 248.5], [591.2, 247.5], [575.1, 244.9], [560.7, 242.6], [552.2, 241.7], [544.5, 241.5], [537.5, 242.1], [529.2, 243.7], [522.3, 246.3], [511.4, 251.5], [504.9, 255.7], [498.3, 262.4], [490.9, 264.2], [482.1, 261.8], [446.8, 251.4], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "marcopolo->exit": [[789.7, 479.7], [780.4, 479.8], [784.4, 469.8], [797.9, 438.9], [807.3, 417.9], [809.7, 409.7], [812.2, 401.0], [822.4, 362.8], [828.2, 341.0], [837.1, 317.2], [841.4, 305.3], [844.8, 300.1], [850.2, 296.7], [860.8, 293.0], [865.2, 287.1], [865.0, 280.7], [861.0, 275.5], [826.2, 253.4], [823.9, 244.5], [822.5, 233.8], [814.7, 225.4], [806.5, 222.6], [796.1, 220.9], [763.0, 220.4], [756.5, 221.2], [745.4, 224.2], [732.2, 227.4], [723.7, 227.9], [713.4, 227.9], [702.1, 226.7], [683.1, 221.6], [684.2, 215.5], [686.3, 207.9], [685.2, 201.4], [680.3, 197.6], [672.4, 194.2], [664.2, 188.6], [658.0, 183.9], [650.6, 178.9], [645.5, 166.1], [641.3, 157.7], [629.9, 152.3], [623.4, 151.3], [615.8, 151.4], [609.6, 153.0], [603.8, 158.2], [600.5, 164.9], [593.2, 167.0], [590.6, 174.1], [577.9, 173.3], [566.7, 170.2], [572.7, 162.6]], "oktoberfest->festhaus": [[546.9, 775.9], [537.3, 776.6], [523.6, 783.9], [511.4, 792.2], [507.4, 797.4], [517.7, 805.5], [528.8, 811.2]], "oktoberfest->northpole": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [537.3, 576.5]], "oktoberfest->train": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "oktoberfest->france": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "oktoberfest->ireland": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "oktoberfest->exit": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [567.3, 301.4], [572.7, 292.1], [576.5, 284.7], [581.8, 272.9], [585.1, 265.1], [588.5, 255.1], [591.2, 247.5], [593.8, 239.0], [596.4, 230.0], [599.7, 219.1], [603.5, 208.1], [603.5, 200.9], [602.2, 192.5], [600.2, 181.2], [592.9, 178.8], [577.9, 173.3], [566.7, 170.2], [572.7, 162.6]], "festhaus->northpole": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [537.3, 576.5]], "festhaus->train": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "festhaus->france": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "festhaus->ireland": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "festhaus->exit": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [567.3, 301.4], [572.7, 292.1], [576.5, 284.7], [581.8, 272.9], [585.1, 265.1], [588.5, 255.1], [591.2, 247.5], [593.8, 239.0], [596.4, 230.0], [599.7, 219.1], [603.5, 208.1], [603.5, 200.9], [602.2, 192.5], [600.2, 181.2], [592.9, 178.8], [577.9, 173.3], [566.7, 170.2], [572.7, 162.6]], "northpole->train": [[537.3, 576.5], [531.0, 577.4], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "northpole->france": [[537.3, 576.5], [531.0, 577.4], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "northpole->ireland": [[537.3, 576.5], [531.0, 577.4], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "northpole->exit": [[537.3, 576.5], [531.0, 577.4], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [567.3, 301.4], [572.7, 292.1], [576.5, 284.7], [581.8, 272.9], [585.1, 265.1], [588.5, 255.1], [591.2, 247.5], [593.8, 239.0], [596.4, 230.0], [599.7, 219.1], [603.5, 208.1], [603.5, 200.9], [602.2, 192.5], [600.2, 181.2], [592.9, 178.8], [577.9, 173.3], [566.7, 170.2], [572.7, 162.6]], "train->france": [[242.1, 585.7], [248.1, 580.4], [253.7, 570.2], [259.5, 560.2], [268.5, 556.7], [277.2, 555.4], [289.7, 550.4], [297.1, 543.7], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "train->ireland": [[242.1, 585.7], [248.1, 580.4], [253.7, 570.2], [259.5, 560.2], [268.5, 556.7], [277.2, 555.4], [289.7, 550.4], [297.1, 543.7], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [267.8, 357.9], [263.9, 348.6], [263.8, 338.2], [262.5, 327.4], [261.8, 318.5], [261.2, 306.6], [262.6, 292.9], [264.3, 277.6], [263.7, 269.7], [270.7, 261.6], [257.2, 250.5], [253.9, 242.2], [253.7, 232.7], [262.3, 228.6], [271.7, 217.5], [264.6, 214.3], [282.2, 203.8], [291.4, 198.7], [316.8, 177.3], [321.3, 189.7], [328.0, 183.5], [332.4, 187.9], [341.4, 166.3], [355.4, 169.1], [371.1, 186.0], [367.7, 186.4]], "train->exit": [[242.1, 585.7], [248.1, 580.4], [253.7, 570.2], [259.5, 560.2], [268.5, 556.7], [277.2, 555.4], [289.7, 550.4], [297.1, 543.7], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [267.8, 357.9], [263.9, 348.6], [262.0, 342.9], [260.7, 335.9], [259.2, 326.7], [258.5, 315.9], [258.5, 306.5], [259.5, 294.1], [260.2, 285.9], [260.7, 279.8], [257.6, 266.8], [253.2, 253.0], [250.9, 246.7], [250.2, 236.9], [250.9, 229.9], [255.4, 219.2], [260.4, 213.7], [270.3, 206.7], [277.4, 203.5], [286.1, 199.1], [301.7, 186.8], [313.5, 176.3], [320.4, 168.8], [327.0, 162.9], [335.0, 160.0], [341.9, 160.0], [348.6, 162.5], [362.9, 173.3], [372.8, 177.6], [383.0, 181.1], [393.4, 189.7], [399.5, 196.4], [404.3, 203.0], [409.7, 210.4], [418.6, 223.5], [425.3, 231.6], [430.3, 237.8], [434.3, 244.0], [438.8, 248.6], [446.8, 251.4], [482.1, 261.8], [490.9, 264.2], [497.0, 265.6], [501.2, 258.8], [511.4, 251.5], [522.3, 246.3], [529.2, 243.7], [537.5, 242.1], [544.5, 241.5], [552.2, 241.7], [560.7, 242.6], [575.1, 244.9], [591.2, 247.5], [593.8, 239.0], [596.4, 230.0], [599.7, 219.1], [603.5, 208.1], [603.5, 200.9], [602.2, 192.5], [600.2, 181.2], [592.9, 178.8], [577.9, 173.3], [566.7, 170.2], [572.7, 162.6]], "france->ireland": [[296.5, 438.4], [296.4, 431.6], [290.2, 423.1], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [267.8, 357.9], [263.9, 348.6], [263.8, 338.2], [262.5, 327.4], [261.8, 318.5], [261.2, 306.6], [262.6, 292.9], [264.3, 277.6], [263.7, 269.7], [270.7, 261.6], [257.2, 250.5], [253.9, 242.2], [253.7, 232.7], [262.3, 228.6], [271.7, 217.5], [264.6, 214.3], [282.2, 203.8], [291.4, 198.7], [316.8, 177.3], [321.3, 189.7], [328.0, 183.5], [332.4, 187.9], [341.4, 166.3], [355.4, 169.1], [371.1, 186.0], [367.7, 186.4]], "france->exit": [[296.5, 438.4], [296.4, 431.6], [290.2, 423.1], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [267.8, 357.9], [263.9, 348.6], [262.0, 342.9], [260.7, 335.9], [259.2, 326.7], [258.5, 315.9], [258.5, 306.5], [259.5, 294.1], [260.2, 285.9], [260.7, 279.8], [257.6, 266.8], [253.2, 253.0], [250.9, 246.7], [250.2, 236.9], [250.9, 229.9], [255.4, 219.2], [260.4, 213.7], [270.3, 206.7], [277.4, 203.5], [286.1, 199.1], [301.7, 186.8], [313.5, 176.3], [320.4, 168.8], [327.0, 162.9], [335.0, 160.0], [341.9, 160.0], [348.6, 162.5], [362.9, 173.3], [372.8, 177.6], [383.0, 181.1], [393.4, 189.7], [399.5, 196.4], [404.3, 203.0], [409.7, 210.4], [418.6, 223.5], [425.3, 231.6], [430.3, 237.8], [434.3, 244.0], [438.8, 248.6], [446.8, 251.4], [482.1, 261.8], [490.9, 264.2], [497.0, 265.6], [501.2, 258.8], [511.4, 251.5], [522.3, 246.3], [529.2, 243.7], [537.5, 242.1], [544.5, 241.5], [552.2, 241.7], [560.7, 242.6], [575.1, 244.9], [591.2, 247.5], [593.8, 239.0], [596.4, 230.0], [599.7, 219.1], [603.5, 208.1], [603.5, 200.9], [602.2, 192.5], [600.2, 181.2], [592.9, 178.8], [577.9, 173.3], [566.7, 170.2], [572.7, 162.6]], "ireland->exit": [[367.7, 186.4], [377.7, 184.4], [381.2, 203.0], [373.2, 204.5], [375.9, 216.4], [384.4, 213.9], [400.4, 206.8], [404.2, 224.7], [414.9, 230.4], [424.5, 234.6], [429.3, 242.4], [417.7, 256.2], [420.6, 262.1], [429.2, 262.2], [436.2, 252.4], [446.1, 254.1], [482.1, 261.8], [490.9, 264.2], [497.0, 265.6], [501.2, 258.8], [511.4, 251.5], [522.3, 246.3], [529.2, 243.7], [537.5, 242.1], [544.5, 241.5], [552.2, 241.7], [560.7, 242.6], [575.1, 244.9], [591.2, 247.5], [593.8, 239.0], [596.4, 230.0], [599.7, 219.1], [603.5, 208.1], [603.5, 200.9], [602.2, 192.5], [600.2, 181.2], [592.9, 178.8], [577.9, 173.3], [566.7, 170.2], [572.7, 162.6]]};
+const STOPS = [{"id": "marcopolo", "num": 1, "lat": 37.233853, "lon": -76.644008, "zoom": 2.4, "title": "Marco Polo's (Queens of Christmas)", "area": "Italy", "kind": "Food · Show", "who": "All", "defaultDur": 12, "walkFromPrev": 0, "addSpot": "Marco Polo's", "steps": ["Wrap up 5:00 PM show (~5:20 PM). Holiday Hills is done.", "Walk left past Vino Mercato onto the Rhine River bridge toward Oktoberfest (~4 min)."], "shows": [{"name": "Queens of Christmas", "times": [1020, 1170, 1260]}], "note": "All-Day Dining here. Next meal unlocks +90 min after your last scan.", "x": 789.7, "y": 479.7}, {"id": "wirbelwind", "num": 2, "lat": 37.232116, "lon": -76.645726, "zoom": 3.0, "title": "Der Wirbelwind (Wave Swinger)", "area": "Oktoberfest", "kind": "Ride", "who": "40\"+ (5yo)", "defaultDur": 12, "walkFromPrev": 4, "addSpot": "Pretzels & Beer", "steps": ["Cross the Rhine bridge past Verbolten.", "First ride on your right just past Pretzels & Beer."], "shows": [], "note": "40\" minimum — great for the almost-6yo (and almost-4yo if ≥40\"). Skip if under 40\".", "x": 607.8, "y": 710.7}, {"id": "rotobaron", "num": 3, "lat": 37.231761, "lon": -76.645834, "zoom": 3.2, "title": "Der Roto Baron (Flying Planes)", "area": "Oktoberfest", "kind": "Kid Ride", "who": "Both 3 & 5", "defaultDur": 12, "walkFromPrev": 1, "addSpot": null, "steps": ["1-minute walk south of Der Wirbelwind along the main Oktoberfest path."], "shows": [], "note": "Kiddie flying planes — walking unassisted to 56\" max. Both girls ride together.", "x": 596.4, "y": 757.9}, {"id": "autobahnjr", "num": 4, "lat": 37.231567, "lon": -76.645655, "zoom": 3.2, "title": "Der Autobahn Jr. (Kiddie Bumpers)", "area": "Oktoberfest", "kind": "Kid Ride", "who": "Both 3 & 5", "defaultDur": 12, "walkFromPrev": 1, "addSpot": null, "steps": ["Right next to Der Roto Baron (next to the big bumper cars)."], "shows": [], "note": "Kiddie bumper cars — under 48\" max. Both girls can drive their own car!", "x": 615.3, "y": 783.7}, {"id": "bigbadwolf", "num": 5, "lat": 37.230445, "lon": -76.645438, "zoom": 2.9, "title": "Big Bad Wolf: Wolf's Revenge", "area": "Oktoberfest", "kind": "Coaster", "who": "42\"+ (5yo)", "defaultDur": 20, "walkFromPrev": 2, "addSpot": null, "steps": ["2-min walk south behind Der Autobahn. Skip if 5yo is under 42\" or doesn't want a coaster."], "shows": [], "note": "42\"+ w/ adult (48\" alone). Family inverted coaster — huge hit for a brave 5yo. (Skip DarKoaster & Verbolten, both 48\"+).", "x": 638.3, "y": 932.8}, {"id": "otannenbaum", "num": 6, "lat": 37.231625, "lon": -76.646302, "zoom": 3.0, "title": "O'Tannenbaum Tree Show", "area": "Oktoberfest", "kind": "Lights Show", "who": "All", "defaultDur": 12, "walkFromPrev": 2, "addSpot": null, "steps": ["Walk right into the plaza in front of Das Festhaus — giant 50-ft synchronized tree."], "shows": [{"name": "O'Tannenbaum", "times": [1050, 1080, 1110, 1140, 1170, 1200, 1230, 1260, 1290]}], "note": "Runs every 30 min on the :00 and :30 (~10 min). Stand right outside Das Festhaus doors.", "x": 546.9, "y": 775.9}, {"id": "festhaus", "num": 7, "lat": 37.23136, "lon": -76.646473, "zoom": 3.0, "title": "Das Festhaus (Warmup + Dinner)", "area": "Oktoberfest · Indoors", "kind": "Food · Show", "who": "All", "defaultDur": 35, "walkFromPrev": 1, "addSpot": "Das Festhaus", "steps": ["Step right inside the huge heated Bavarian hall beside O'Tannenbaum."], "shows": [{"name": "Christmas Town Live!", "times": [1140, 1230]}], "note": "All-Day Dining: pizza, kid meals, pretzels, plated turkey dinner, hot cocoa. Brauhaus Craft Bier Room (30+ craft taps) inside back.", "x": 528.8, "y": 811.2}, {"id": "karussel", "num": 8, "lat": 37.233125, "lon": -76.646392, "zoom": 3.0, "title": "Kinder Karussel (Carousel)", "area": "North Pole", "kind": "Kid Ride", "who": "Both 3 & 5", "defaultDur": 10, "walkFromPrev": 3, "addSpot": null, "steps": ["Walk north out of Oktoberfest past DarKoaster through German Gifts into North Pole."], "shows": [], "note": "Classic illuminated carousel — all ages w/ adult (42\"+ alone).", "x": 537.3, "y": 576.5}, {"id": "santa", "num": 9, "lat": 37.23325, "lon": -76.64625, "zoom": 3.1, "title": "Santa's Workshop", "area": "North Pole", "kind": "Meet Santa", "who": "Both 3 & 5", "defaultDur": 25, "walkFromPrev": 1, "addSpot": null, "steps": ["Steps from Kinder Karussel in North Pole. Tap Skip if line is too long."], "shows": [{"name": "Santa's Workshop", "times": []}], "note": "Indoor meet & greet with Santa and elves (photos sold separately, not on PhotoKey).", "x": 552.4, "y": 559.9}, {"id": "dragons", "num": 10, "lat": 37.233722, "lon": -76.64657, "zoom": 3.1, "title": "Land of the Dragons (3 Kid Rides)", "area": "North Pole", "kind": "Kid Rides", "who": "Both 3 & 5", "defaultDur": 20, "walkFromPrev": 1, "addSpot": null, "steps": ["Right beside Santa's Workshop — 3 kiddie rides in one loop: Chug-a-Tug, Bug-a-Dug, Flutter Sputter."], "shows": [], "note": "Zero-stress toddler/preschooler cluster. All 3 fit ages 3 & 5.", "x": 518.5, "y": 497.1}, {"id": "train", "num": 11, "lat": 37.233056, "lon": -76.649181, "zoom": 2.6, "title": "Christmas Town Express (Train)", "area": "New France · Caribou", "kind": "Must-Do Ride", "who": "Both 3 & 5", "defaultDur": 35, "walkFromPrev": 5, "addSpot": "Trapper's Smokehouse", "steps": ["Walk west from North Pole across the ravine bridge into New France.", "Walk uphill past Trapper's Smokehouse to Caribou Station at the top."], "shows": [], "note": "All ages — 20-min 1.5-mi lights loop with carols. Trapper's Smokehouse (All-Day Dining) is steps below station. (Skip InvadR 46\").", "x": 242.1, "y": 585.7}, {"id": "turkeylegs", "num": 12, "lat": 37.234164, "lon": -76.648667, "zoom": 3.0, "title": "Turkey Legs (Aquitaine Refreshments)", "area": "France / New France", "kind": "Turkey Legs", "who": "All", "defaultDur": 15, "walkFromPrev": 2, "addSpot": "Les Frites", "steps": ["Walk 2 min north from Caribou Station past Trapper's to the New France / France border.", "Aquitaine Refreshments is right beside Les Frites (also check outdoor smoker kiosk by Trapper's)."], "shows": [], "note": "Turkey legs are paid separately (not All-Day Dining). Les Frites right next door IS on All-Day Dining for kids' fries!", "x": 296.5, "y": 438.4}, {"id": "iceshow", "num": 13, "lat": 37.234578, "lon": -76.649224, "zoom": 2.9, "title": "'Twas That Night (Ice Show)", "area": "France · Royal Palace", "kind": "Outdoor Show", "who": "All", "defaultDur": 35, "walkFromPrev": 2, "addSpot": null, "steps": ["2 min northwest from Aquitaine Refreshments. Outdoor theater — tap Skip if too cold or kids are fading."], "shows": [{"name": "'Twas That Night", "times": [1110, 1200]}], "note": "Only 6:30 PM & 8:00 PM tonight. France Skyride right outside takes you one-way toward England if legs are done (strollers fold).", "x": 237.5, "y": 383.3}, {"id": "ireland", "num": 14, "lat": 37.236059, "lon": -76.647994, "zoom": 2.6, "title": "Gloria! at Abbey Stone", "area": "Ireland · Indoors", "kind": "Indoor Show", "who": "All", "defaultDur": 25, "walkFromPrev": 4, "addSpot": null, "steps": ["Walk north out of France across the bridge past Finnegan's Flyer into Ireland."], "shows": [{"name": "Gloria!", "times": [1155, 1245]}], "note": "Heated indoor show (final show 8:45 PM). Skip Finnegan's Flyer (46\"+).", "x": 367.7, "y": 186.4}, {"id": "exit", "num": 15, "lat": 37.235157, "lon": -76.646136, "zoom": 2.5, "title": "Li'l Clydes, Polar Peek & Exit", "area": "Scotland / England", "kind": "Kid Ride · Exit", "who": "Both 3 & 5", "defaultDur": 20, "walkFromPrev": 4, "addSpot": "Squire's Grille", "steps": ["Walk east from Ireland across the bridge past Highland Stables into Scotland.", "Hit Li'l Clydes kiddie ride + optional 2-min peek toward Pompeii for Polar Pathway lights in full dark, then exit via England."], "shows": [{"name": "Scrooge No More! (Indoors)", "times": [1200, 1290]}], "note": "Squire's Grille (All-Day Dining until ~9 PM) & Sweet Shoppe hot cocoa on the way out.", "x": 564.4, "y": 306.3}];
+const ROUTES = {"marcopolo->wirbelwind": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [620.4, 663.1], [620.5, 673.7], [622.1, 684.5], [623.1, 693.9], [623.7, 701.9], [622.8, 710.4], [620.0, 718.8], [607.8, 710.7]], "marcopolo->rotobaron": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [620.4, 663.1], [620.5, 673.7], [622.1, 684.5], [623.1, 693.9], [623.7, 701.9], [622.8, 710.4], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [596.4, 757.9]], "marcopolo->autobahnjr": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [620.4, 663.1], [620.5, 673.7], [622.1, 684.5], [623.1, 693.9], [623.7, 701.9], [622.8, 710.4], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [623.9, 763.4], [624.1, 770.0], [616.7, 777.8], [615.3, 783.7]], "marcopolo->bigbadwolf": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [620.4, 663.1], [620.5, 673.7], [622.1, 684.5], [623.1, 693.9], [623.7, 701.9], [622.8, 710.4], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [623.9, 763.4], [624.1, 770.0], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [582.5, 810.1], [582.3, 818.1], [578.4, 842.0], [579.6, 852.1], [582.3, 859.6], [587.1, 868.9], [593.0, 876.7], [599.4, 881.2], [614.0, 885.6], [618.5, 890.2], [621.5, 897.7], [624.7, 909.1], [627.8, 923.0], [631.4, 929.8], [639.1, 934.8], [638.3, 932.8]], "marcopolo->otannenbaum": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [620.4, 663.1], [620.5, 673.7], [622.1, 684.5], [623.1, 693.9], [623.7, 701.9], [622.8, 710.4], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [546.9, 775.9]], "marcopolo->festhaus": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [620.4, 663.1], [620.5, 673.7], [622.1, 684.5], [623.1, 693.9], [623.7, 701.9], [622.8, 710.4], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [537.3, 776.6], [523.6, 783.9], [511.4, 792.2], [507.4, 797.4], [517.7, 805.5], [528.8, 811.2]], "marcopolo->karussel": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [608.8, 657.5], [600.5, 658.3], [594.3, 660.4], [589.3, 665.8], [587.5, 675.5], [581.5, 691.0], [573.9, 699.1], [552.6, 708.7], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [537.3, 576.5]], "marcopolo->santa": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [608.8, 657.5], [600.5, 658.3], [594.3, 660.4], [589.3, 665.8], [587.5, 675.5], [581.5, 691.0], [573.9, 699.1], [552.6, 708.7], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [552.4, 559.9]], "marcopolo->dragons": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [608.8, 657.5], [600.5, 658.3], [594.3, 660.4], [589.3, 665.8], [587.5, 675.5], [581.5, 691.0], [573.9, 699.1], [552.6, 708.7], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [532.7, 550.0], [531.5, 541.9], [534.6, 535.0], [537.4, 528.1], [539.5, 521.9], [540.2, 515.9], [537.9, 507.6], [527.1, 505.7], [520.0, 505.9], [518.5, 497.1]], "marcopolo->train": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [608.8, 657.5], [600.5, 658.3], [594.3, 660.4], [589.3, 665.8], [587.5, 675.5], [581.5, 691.0], [573.9, 699.1], [552.6, 708.7], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "marcopolo->turkeylegs": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [608.8, 657.5], [600.5, 658.3], [594.3, 660.4], [589.3, 665.8], [587.5, 675.5], [581.5, 691.0], [573.9, 699.1], [552.6, 708.7], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "marcopolo->iceshow": [[789.7, 479.7], [780.4, 479.8], [775.3, 491.2], [770.5, 496.0], [760.6, 504.5], [757.4, 513.6], [758.9, 519.5], [767.0, 537.6], [768.9, 543.6], [754.9, 556.8], [675.9, 617.0], [630.9, 649.2], [623.1, 656.6], [608.8, 657.5], [600.5, 658.3], [594.3, 660.4], [589.3, 665.8], [587.5, 675.5], [581.5, 691.0], [573.9, 699.1], [552.6, 708.7], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "marcopolo->ireland": [[789.7, 479.7], [780.4, 479.8], [784.4, 469.8], [797.9, 438.9], [807.3, 417.9], [809.7, 409.7], [812.2, 401.0], [822.4, 362.8], [828.2, 341.0], [837.1, 317.2], [841.4, 305.3], [844.8, 300.1], [850.2, 296.7], [860.8, 293.0], [865.2, 287.1], [865.0, 280.7], [861.0, 275.5], [826.2, 253.4], [823.9, 244.5], [822.5, 233.8], [814.7, 225.4], [806.5, 222.6], [796.1, 220.9], [763.0, 220.4], [756.5, 221.2], [745.4, 224.2], [732.2, 227.4], [723.7, 227.9], [713.4, 227.9], [702.1, 226.7], [683.1, 221.6], [675.6, 221.4], [669.4, 222.8], [657.7, 228.5], [644.1, 236.7], [638.7, 239.4], [630.6, 242.6], [615.6, 247.1], [605.8, 248.5], [591.2, 247.5], [575.1, 244.9], [560.7, 242.6], [552.2, 241.7], [544.5, 241.5], [537.5, 242.1], [529.2, 243.7], [522.3, 246.3], [511.4, 251.5], [504.9, 255.7], [498.3, 262.4], [490.9, 264.2], [482.1, 261.8], [446.8, 251.4], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "marcopolo->exit": [[789.7, 479.7], [780.4, 479.8], [784.4, 469.8], [797.9, 438.9], [807.3, 417.9], [809.7, 409.7], [812.2, 401.0], [822.4, 362.8], [828.2, 341.0], [837.1, 317.2], [841.4, 305.3], [844.8, 300.1], [850.2, 296.7], [860.8, 293.0], [865.2, 287.1], [865.0, 280.7], [861.0, 275.5], [826.2, 253.4], [823.9, 244.5], [822.5, 233.8], [814.7, 225.4], [806.5, 222.6], [796.1, 220.9], [763.0, 220.4], [756.5, 221.2], [745.4, 224.2], [732.2, 227.4], [723.7, 227.9], [713.4, 227.9], [702.1, 226.7], [683.1, 221.6], [675.6, 221.4], [669.4, 222.8], [657.7, 228.5], [644.1, 236.7], [638.7, 239.4], [630.6, 242.6], [615.6, 247.1], [605.8, 248.5], [591.2, 247.5], [588.5, 255.1], [586.4, 260.9], [581.8, 272.9], [576.5, 284.7], [572.7, 292.1], [567.3, 301.4], [561.4, 309.9], [564.4, 306.3]], "wirbelwind->rotobaron": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [596.4, 757.9]], "wirbelwind->autobahnjr": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [623.9, 763.4], [624.1, 770.0], [616.7, 777.8], [615.3, 783.7]], "wirbelwind->bigbadwolf": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [623.9, 763.4], [624.1, 770.0], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [582.5, 810.1], [582.3, 818.1], [578.4, 842.0], [579.6, 852.1], [582.3, 859.6], [587.1, 868.9], [593.0, 876.7], [599.4, 881.2], [614.0, 885.6], [618.5, 890.2], [621.5, 897.7], [624.7, 909.1], [627.8, 923.0], [631.4, 929.8], [639.1, 934.8], [638.3, 932.8]], "wirbelwind->otannenbaum": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [546.9, 775.9]], "wirbelwind->festhaus": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [537.3, 776.6], [523.6, 783.9], [511.4, 792.2], [507.4, 797.4], [517.7, 805.5], [528.8, 811.2]], "wirbelwind->karussel": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [537.3, 576.5]], "wirbelwind->santa": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [552.4, 559.9]], "wirbelwind->dragons": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [532.7, 550.0], [531.5, 541.9], [534.6, 535.0], [537.4, 528.1], [539.5, 521.9], [540.2, 515.9], [537.9, 507.6], [527.1, 505.7], [520.0, 505.9], [518.5, 497.1]], "wirbelwind->train": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "wirbelwind->turkeylegs": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "wirbelwind->iceshow": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "wirbelwind->ireland": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "wirbelwind->exit": [[607.8, 710.7], [620.0, 718.8], [615.4, 727.8], [610.9, 734.8], [598.4, 748.3], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [564.4, 306.3]], "rotobaron->autobahnjr": [[596.4, 757.9], [590.3, 756.0], [598.4, 748.3], [610.9, 734.8], [623.9, 763.4], [624.1, 770.0], [616.7, 777.8], [615.3, 783.7]], "rotobaron->bigbadwolf": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [543.4, 777.9], [541.3, 784.6], [545.3, 790.3], [550.9, 801.2], [560.5, 803.8], [568.4, 805.3], [578.7, 804.6], [582.5, 810.1], [582.3, 818.1], [578.4, 842.0], [579.6, 852.1], [582.3, 859.6], [587.1, 868.9], [593.0, 876.7], [599.4, 881.2], [614.0, 885.6], [618.5, 890.2], [621.5, 897.7], [624.7, 909.1], [627.8, 923.0], [631.4, 929.8], [639.1, 934.8], [638.3, 932.8]], "rotobaron->otannenbaum": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [546.9, 775.9]], "rotobaron->festhaus": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [537.3, 776.6], [523.6, 783.9], [511.4, 792.2], [507.4, 797.4], [517.7, 805.5], [528.8, 811.2]], "rotobaron->karussel": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [537.3, 576.5]], "rotobaron->santa": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [552.4, 559.9]], "rotobaron->dragons": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [532.7, 550.0], [531.5, 541.9], [534.6, 535.0], [537.4, 528.1], [539.5, 521.9], [540.2, 515.9], [537.9, 507.6], [527.1, 505.7], [520.0, 505.9], [518.5, 497.1]], "rotobaron->train": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "rotobaron->turkeylegs": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "rotobaron->iceshow": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "rotobaron->ireland": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "rotobaron->exit": [[596.4, 757.9], [590.3, 756.0], [583.7, 761.6], [575.0, 767.0], [567.4, 769.9], [558.3, 771.8], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [564.4, 306.3]], "autobahnjr->bigbadwolf": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [582.5, 810.1], [582.3, 818.1], [578.4, 842.0], [579.6, 852.1], [582.3, 859.6], [587.1, 868.9], [593.0, 876.7], [599.4, 881.2], [614.0, 885.6], [618.5, 890.2], [621.5, 897.7], [624.7, 909.1], [627.8, 923.0], [631.4, 929.8], [639.1, 934.8], [638.3, 932.8]], "autobahnjr->otannenbaum": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [578.7, 804.6], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [546.9, 775.9]], "autobahnjr->festhaus": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [578.7, 804.6], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [523.3, 797.0], [517.7, 805.5], [528.8, 811.2]], "autobahnjr->karussel": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [578.7, 804.6], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [537.3, 576.5]], "autobahnjr->santa": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [578.7, 804.6], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [552.4, 559.9]], "autobahnjr->dragons": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [578.7, 804.6], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [532.7, 550.0], [531.5, 541.9], [534.6, 535.0], [537.4, 528.1], [539.5, 521.9], [540.2, 515.9], [537.9, 507.6], [527.1, 505.7], [520.0, 505.9], [518.5, 497.1]], "autobahnjr->train": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [578.7, 804.6], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "autobahnjr->turkeylegs": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [578.7, 804.6], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "autobahnjr->iceshow": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [578.7, 804.6], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "autobahnjr->ireland": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [578.7, 804.6], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "autobahnjr->exit": [[615.3, 783.7], [616.7, 777.8], [591.6, 798.8], [584.9, 802.7], [578.7, 804.6], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [564.4, 306.3]], "bigbadwolf->otannenbaum": [[638.3, 932.8], [631.4, 929.8], [627.8, 923.0], [624.7, 909.1], [621.5, 897.7], [618.5, 890.2], [614.0, 885.6], [599.4, 881.2], [593.0, 876.7], [587.1, 868.9], [583.3, 861.9], [579.6, 852.1], [578.6, 846.0], [582.3, 818.1], [582.5, 810.1], [581.2, 803.8], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [546.9, 775.9]], "bigbadwolf->festhaus": [[638.3, 932.8], [631.4, 929.8], [627.8, 923.0], [624.7, 909.1], [621.5, 897.7], [618.5, 890.2], [614.0, 885.6], [599.4, 881.2], [593.0, 876.7], [587.1, 868.9], [583.3, 861.9], [579.6, 852.1], [578.6, 846.0], [582.3, 818.1], [582.5, 810.1], [581.2, 803.8], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [523.3, 797.0], [517.7, 805.5], [528.8, 811.2]], "bigbadwolf->karussel": [[638.3, 932.8], [631.4, 929.8], [627.8, 923.0], [624.7, 909.1], [621.5, 897.7], [618.5, 890.2], [614.0, 885.6], [599.4, 881.2], [593.0, 876.7], [587.1, 868.9], [583.3, 861.9], [579.6, 852.1], [578.6, 846.0], [582.3, 818.1], [582.5, 810.1], [581.2, 803.8], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [537.3, 576.5]], "bigbadwolf->santa": [[638.3, 932.8], [631.4, 929.8], [627.8, 923.0], [624.7, 909.1], [621.5, 897.7], [618.5, 890.2], [614.0, 885.6], [599.4, 881.2], [593.0, 876.7], [587.1, 868.9], [583.3, 861.9], [579.6, 852.1], [578.6, 846.0], [582.3, 818.1], [582.5, 810.1], [581.2, 803.8], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [552.4, 559.9]], "bigbadwolf->dragons": [[638.3, 932.8], [631.4, 929.8], [627.8, 923.0], [624.7, 909.1], [621.5, 897.7], [618.5, 890.2], [614.0, 885.6], [599.4, 881.2], [593.0, 876.7], [587.1, 868.9], [583.3, 861.9], [579.6, 852.1], [578.6, 846.0], [582.3, 818.1], [582.5, 810.1], [581.2, 803.8], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [532.7, 550.0], [531.5, 541.9], [534.6, 535.0], [537.4, 528.1], [539.5, 521.9], [540.2, 515.9], [537.9, 507.6], [527.1, 505.7], [520.0, 505.9], [518.5, 497.1]], "bigbadwolf->train": [[638.3, 932.8], [631.4, 929.8], [627.8, 923.0], [624.7, 909.1], [621.5, 897.7], [618.5, 890.2], [614.0, 885.6], [599.4, 881.2], [593.0, 876.7], [587.1, 868.9], [583.3, 861.9], [579.6, 852.1], [578.6, 846.0], [582.3, 818.1], [582.5, 810.1], [581.2, 803.8], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "bigbadwolf->turkeylegs": [[638.3, 932.8], [631.4, 929.8], [627.8, 923.0], [624.7, 909.1], [621.5, 897.7], [618.5, 890.2], [614.0, 885.6], [599.4, 881.2], [593.0, 876.7], [587.1, 868.9], [583.3, 861.9], [579.6, 852.1], [578.6, 846.0], [582.3, 818.1], [582.5, 810.1], [581.2, 803.8], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "bigbadwolf->iceshow": [[638.3, 932.8], [631.4, 929.8], [627.8, 923.0], [624.7, 909.1], [621.5, 897.7], [618.5, 890.2], [614.0, 885.6], [599.4, 881.2], [593.0, 876.7], [587.1, 868.9], [583.3, 861.9], [579.6, 852.1], [578.6, 846.0], [582.3, 818.1], [582.5, 810.1], [581.2, 803.8], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "bigbadwolf->ireland": [[638.3, 932.8], [631.4, 929.8], [627.8, 923.0], [624.7, 909.1], [621.5, 897.7], [618.5, 890.2], [614.0, 885.6], [599.4, 881.2], [593.0, 876.7], [587.1, 868.9], [583.3, 861.9], [579.6, 852.1], [578.6, 846.0], [582.3, 818.1], [582.5, 810.1], [581.2, 803.8], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "bigbadwolf->exit": [[638.3, 932.8], [631.4, 929.8], [627.8, 923.0], [624.7, 909.1], [621.5, 897.7], [618.5, 890.2], [614.0, 885.6], [599.4, 881.2], [593.0, 876.7], [587.1, 868.9], [583.3, 861.9], [579.6, 852.1], [578.6, 846.0], [582.3, 818.1], [582.5, 810.1], [581.2, 803.8], [568.4, 805.3], [560.5, 803.8], [550.9, 801.2], [550.0, 791.2], [543.4, 788.8], [541.3, 782.1], [545.3, 776.4], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [564.4, 306.3]], "otannenbaum->festhaus": [[546.9, 775.9], [537.3, 776.6], [523.6, 783.9], [511.4, 792.2], [507.4, 797.4], [517.7, 805.5], [528.8, 811.2]], "otannenbaum->karussel": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [537.3, 576.5]], "otannenbaum->santa": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [552.4, 559.9]], "otannenbaum->dragons": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [532.7, 550.0], [531.5, 541.9], [534.6, 535.0], [537.4, 528.1], [539.5, 521.9], [540.2, 515.9], [537.9, 507.6], [527.1, 505.7], [520.0, 505.9], [518.5, 497.1]], "otannenbaum->train": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "otannenbaum->turkeylegs": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "otannenbaum->iceshow": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "otannenbaum->ireland": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "otannenbaum->exit": [[546.9, 775.9], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [564.4, 306.3]], "festhaus->karussel": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [537.3, 576.5]], "festhaus->santa": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [552.4, 559.9]], "festhaus->dragons": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [532.7, 550.0], [531.5, 541.9], [534.6, 535.0], [537.4, 528.1], [539.5, 521.9], [540.2, 515.9], [537.9, 507.6], [527.1, 505.7], [520.0, 505.9], [518.5, 497.1]], "festhaus->train": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "festhaus->turkeylegs": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "festhaus->iceshow": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [524.8, 597.7], [522.3, 590.2], [515.9, 583.8], [510.0, 582.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "festhaus->ireland": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "festhaus->exit": [[528.8, 811.2], [517.7, 805.5], [507.4, 797.4], [511.4, 792.2], [523.6, 783.9], [537.3, 776.6], [547.2, 773.2], [541.9, 758.6], [537.9, 748.6], [528.2, 718.6], [527.0, 711.0], [525.8, 699.1], [522.2, 664.8], [526.6, 653.1], [532.3, 642.2], [531.7, 628.3], [530.2, 616.9], [526.6, 605.1], [532.0, 599.3], [533.9, 589.8], [532.5, 581.2], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [564.4, 306.3]], "karussel->santa": [[537.3, 576.5], [531.0, 577.4], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [552.4, 559.9]], "karussel->dragons": [[537.3, 576.5], [531.0, 577.4], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [532.7, 550.0], [531.5, 541.9], [534.6, 535.0], [537.4, 528.1], [539.5, 521.9], [540.2, 515.9], [537.9, 507.6], [527.1, 505.7], [520.0, 505.9], [518.5, 497.1]], "karussel->train": [[537.3, 576.5], [531.0, 577.4], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "karussel->turkeylegs": [[537.3, 576.5], [531.0, 577.4], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "karussel->iceshow": [[537.3, 576.5], [531.0, 577.4], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "karussel->ireland": [[537.3, 576.5], [531.0, 577.4], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "karussel->exit": [[537.3, 576.5], [531.0, 577.4], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [564.4, 306.3]], "santa->dragons": [[552.4, 559.9], [547.1, 546.7], [537.6, 554.8], [532.7, 550.0], [531.5, 541.9], [534.6, 535.0], [537.4, 528.1], [539.5, 521.9], [540.2, 515.9], [537.9, 507.6], [527.1, 505.7], [520.0, 505.9], [518.5, 497.1]], "santa->train": [[552.4, 559.9], [547.1, 546.7], [537.6, 554.8], [533.0, 561.3], [531.6, 567.9], [530.7, 575.2], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "santa->turkeylegs": [[552.4, 559.9], [547.1, 546.7], [537.6, 554.8], [533.0, 561.3], [531.6, 567.9], [530.7, 575.2], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "santa->iceshow": [[552.4, 559.9], [547.1, 546.7], [537.6, 554.8], [533.0, 561.3], [531.6, 567.9], [530.7, 575.2], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "santa->ireland": [[552.4, 559.9], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "santa->exit": [[552.4, 559.9], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [564.4, 306.3]], "dragons->train": [[518.5, 497.1], [520.0, 505.9], [527.1, 505.7], [534.0, 505.7], [539.5, 510.7], [539.5, 521.9], [537.4, 528.1], [534.6, 535.0], [531.5, 541.9], [532.7, 550.0], [537.6, 554.8], [533.0, 561.3], [531.6, 567.9], [530.7, 575.2], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.1, 543.7], [289.7, 550.4], [277.2, 555.4], [268.5, 556.7], [259.5, 560.2], [253.7, 570.2], [248.1, 580.4], [242.1, 585.7]], "dragons->turkeylegs": [[518.5, 497.1], [520.0, 505.9], [527.1, 505.7], [534.0, 505.7], [539.5, 510.7], [539.5, 521.9], [537.4, 528.1], [534.6, 535.0], [531.5, 541.9], [532.7, 550.0], [537.6, 554.8], [533.0, 561.3], [531.6, 567.9], [530.7, 575.2], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "dragons->iceshow": [[518.5, 497.1], [520.0, 505.9], [527.1, 505.7], [534.0, 505.7], [539.5, 510.7], [539.5, 521.9], [537.4, 528.1], [534.6, 535.0], [531.5, 541.9], [532.7, 550.0], [537.6, 554.8], [533.0, 561.3], [531.6, 567.9], [530.7, 575.2], [523.2, 573.7], [515.1, 575.1], [509.0, 576.5], [502.1, 581.0], [497.3, 590.2], [494.7, 595.8], [488.4, 602.3], [478.6, 606.4], [469.8, 605.1], [462.8, 601.9], [456.8, 596.3], [454.0, 586.9], [452.2, 578.0], [448.8, 571.1], [439.1, 577.1], [434.4, 583.8], [430.8, 589.3], [427.7, 594.8], [414.4, 588.9], [380.9, 569.2], [370.2, 561.7], [361.6, 554.7], [352.7, 548.7], [343.1, 545.1], [327.9, 543.2], [316.1, 541.1], [308.8, 538.3], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "dragons->ireland": [[518.5, 497.1], [520.0, 505.9], [527.1, 505.7], [534.0, 505.7], [539.5, 510.7], [539.5, 521.9], [537.4, 528.1], [534.6, 535.0], [531.5, 541.9], [532.7, 550.0], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [542.8, 324.9], [548.9, 321.8], [550.7, 311.3], [547.9, 304.7], [537.3, 298.4], [524.1, 294.4], [515.8, 290.8], [508.4, 285.1], [499.9, 279.2], [494.4, 274.5], [490.2, 269.3], [481.4, 264.7], [446.1, 254.1], [436.2, 252.4], [429.2, 262.2], [420.6, 262.1], [417.7, 256.2], [429.2, 246.6], [422.7, 236.2], [418.1, 227.8], [408.8, 223.4], [400.4, 206.8], [383.6, 210.4], [375.9, 216.4], [373.2, 204.5], [381.2, 203.0], [377.7, 184.4], [371.1, 186.0], [367.7, 186.4]], "dragons->exit": [[518.5, 497.1], [520.0, 505.9], [527.1, 505.7], [534.0, 505.7], [539.5, 510.7], [539.5, 521.9], [537.4, 528.1], [534.6, 535.0], [531.5, 541.9], [532.7, 550.0], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [564.4, 306.3]], "train->turkeylegs": [[242.1, 585.7], [248.1, 580.4], [253.7, 570.2], [259.5, 560.2], [268.5, 556.7], [277.2, 555.4], [289.7, 550.4], [297.1, 543.7], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [296.5, 438.4]], "train->iceshow": [[242.1, 585.7], [248.1, 580.4], [253.7, 570.2], [259.5, 560.2], [268.5, 556.7], [277.2, 555.4], [289.7, 550.4], [297.1, 543.7], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "train->ireland": [[242.1, 585.7], [248.1, 580.4], [253.7, 570.2], [259.5, 560.2], [268.5, 556.7], [277.2, 555.4], [289.7, 550.4], [297.1, 543.7], [302.5, 535.9], [297.9, 519.3], [297.0, 507.7], [299.6, 497.3], [304.1, 487.6], [308.9, 481.5], [312.0, 475.5], [314.3, 469.8], [314.6, 462.5], [315.4, 454.6], [310.2, 445.4], [305.0, 440.9], [300.2, 435.7], [293.5, 428.0], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [267.8, 357.9], [263.9, 348.6], [263.8, 338.2], [262.5, 327.4], [261.8, 318.5], [261.2, 306.6], [262.6, 292.9], [264.3, 277.6], [263.7, 269.7], [270.7, 261.6], [257.2, 250.5], [253.9, 242.2], [253.7, 232.7], [262.3, 228.6], [271.7, 217.5], [264.6, 214.3], [282.2, 203.8], [291.4, 198.7], [316.8, 177.3], [321.3, 189.7], [328.0, 183.5], [332.4, 187.9], [341.4, 166.3], [355.4, 169.1], [371.1, 186.0], [367.7, 186.4]], "train->exit": [[242.1, 585.7], [248.1, 580.4], [253.7, 570.2], [259.5, 560.2], [268.5, 556.7], [277.2, 555.4], [289.7, 550.4], [297.1, 543.7], [302.5, 535.9], [308.8, 538.3], [316.1, 541.1], [327.9, 543.2], [343.1, 545.1], [352.7, 548.7], [361.6, 554.7], [370.2, 561.7], [380.9, 569.2], [414.4, 588.9], [423.4, 593.0], [430.8, 589.3], [434.4, 583.8], [439.1, 577.1], [443.8, 571.9], [450.2, 574.0], [453.7, 582.7], [454.9, 591.3], [459.6, 599.7], [466.0, 603.6], [473.6, 606.6], [483.8, 604.7], [491.5, 599.5], [496.2, 593.6], [497.9, 585.1], [509.0, 576.5], [515.1, 575.1], [523.2, 573.7], [530.7, 575.2], [531.6, 567.9], [533.0, 561.3], [537.6, 554.8], [547.1, 546.7], [555.0, 542.0], [565.0, 538.6], [575.0, 536.2], [591.5, 533.5], [604.8, 531.6], [613.3, 530.6], [621.7, 529.5], [629.8, 528.7], [636.1, 528.5], [643.5, 526.5], [643.5, 520.4], [591.6, 450.4], [582.4, 445.6], [570.0, 443.6], [562.4, 441.3], [552.8, 435.9], [551.6, 429.1], [569.3, 390.8], [571.0, 382.5], [571.9, 373.1], [571.2, 364.1], [568.3, 357.4], [563.8, 348.5], [558.0, 339.3], [552.5, 329.6], [553.8, 320.7], [561.4, 309.9], [564.4, 306.3]], "turkeylegs->iceshow": [[296.5, 438.4], [296.4, 431.6], [290.2, 423.1], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [265.7, 372.7], [243.8, 382.4], [237.5, 383.3]], "turkeylegs->ireland": [[296.5, 438.4], [296.4, 431.6], [290.2, 423.1], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [267.8, 357.9], [263.9, 348.6], [263.8, 338.2], [262.5, 327.4], [261.8, 318.5], [261.2, 306.6], [262.6, 292.9], [264.3, 277.6], [263.7, 269.7], [270.7, 261.6], [257.2, 250.5], [253.9, 242.2], [253.7, 232.7], [262.3, 228.6], [271.7, 217.5], [264.6, 214.3], [282.2, 203.8], [291.4, 198.7], [316.8, 177.3], [321.3, 189.7], [328.0, 183.5], [332.4, 187.9], [341.4, 166.3], [355.4, 169.1], [371.1, 186.0], [367.7, 186.4]], "turkeylegs->exit": [[296.5, 438.4], [296.4, 431.6], [290.2, 423.1], [284.5, 411.5], [279.6, 401.7], [273.9, 389.2], [270.8, 378.7], [270.0, 371.1], [270.5, 363.7], [267.8, 357.9], [263.9, 348.6], [262.0, 342.9], [260.7, 335.9], [259.2, 326.7], [258.5, 315.9], [258.5, 306.5], [259.5, 294.1], [260.2, 285.9], [260.7, 279.8], [257.6, 266.8], [253.2, 253.0], [250.9, 246.7], [250.2, 236.9], [250.9, 229.9], [255.4, 219.2], [260.4, 213.7], [270.3, 206.7], [277.4, 203.5], [286.1, 199.1], [301.7, 186.8], [313.5, 176.3], [320.4, 168.8], [327.0, 162.9], [335.0, 160.0], [341.9, 160.0], [348.6, 162.5], [362.9, 173.3], [372.8, 177.6], [383.0, 181.1], [393.4, 189.7], [399.5, 196.4], [404.3, 203.0], [409.7, 210.4], [418.6, 223.5], [425.3, 231.6], [430.3, 237.8], [434.3, 244.0], [438.8, 248.6], [446.8, 251.4], [482.1, 261.8], [490.9, 264.2], [497.0, 265.6], [499.7, 273.0], [507.5, 280.5], [513.5, 283.9], [520.7, 286.3], [527.3, 288.0], [537.8, 293.5], [546.5, 298.8], [554.7, 304.7], [561.4, 309.9], [564.4, 306.3]], "iceshow->ireland": [[237.5, 383.3], [243.8, 382.4], [264.6, 374.0], [268.1, 368.8], [267.8, 357.9], [263.9, 348.6], [263.8, 338.2], [262.5, 327.4], [261.8, 318.5], [261.2, 306.6], [262.6, 292.9], [264.3, 277.6], [263.7, 269.7], [270.7, 261.6], [257.2, 250.5], [253.9, 242.2], [253.7, 232.7], [262.3, 228.6], [271.7, 217.5], [264.6, 214.3], [282.2, 203.8], [291.4, 198.7], [316.8, 177.3], [321.3, 189.7], [328.0, 183.5], [332.4, 187.9], [341.4, 166.3], [355.4, 169.1], [371.1, 186.0], [367.7, 186.4]], "iceshow->exit": [[237.5, 383.3], [243.8, 382.4], [264.6, 374.0], [268.1, 368.8], [267.8, 357.9], [263.9, 348.6], [262.0, 342.9], [260.7, 335.9], [259.2, 326.7], [258.5, 315.9], [258.5, 306.5], [259.5, 294.1], [260.2, 285.9], [260.7, 279.8], [257.6, 266.8], [253.2, 253.0], [250.9, 246.7], [250.2, 236.9], [250.9, 229.9], [255.4, 219.2], [260.4, 213.7], [270.3, 206.7], [277.4, 203.5], [286.1, 199.1], [301.7, 186.8], [313.5, 176.3], [320.4, 168.8], [327.0, 162.9], [335.0, 160.0], [341.9, 160.0], [348.6, 162.5], [362.9, 173.3], [372.8, 177.6], [383.0, 181.1], [393.4, 189.7], [399.5, 196.4], [404.3, 203.0], [409.7, 210.4], [418.6, 223.5], [425.3, 231.6], [430.3, 237.8], [434.3, 244.0], [438.8, 248.6], [446.8, 251.4], [482.1, 261.8], [490.9, 264.2], [497.0, 265.6], [499.7, 273.0], [507.5, 280.5], [513.5, 283.9], [520.7, 286.3], [527.3, 288.0], [537.8, 293.5], [546.5, 298.8], [554.7, 304.7], [561.4, 309.9], [564.4, 306.3]], "ireland->exit": [[367.7, 186.4], [377.7, 184.4], [381.2, 203.0], [373.2, 204.5], [375.9, 216.4], [384.4, 213.9], [400.4, 206.8], [404.2, 224.7], [414.9, 230.4], [424.5, 234.6], [429.3, 242.4], [417.7, 256.2], [420.6, 262.1], [429.2, 262.2], [436.2, 252.4], [446.1, 254.1], [482.1, 261.8], [490.9, 264.2], [497.0, 265.6], [499.7, 273.0], [507.5, 280.5], [513.5, 283.9], [520.7, 286.3], [527.3, 288.0], [537.8, 293.5], [546.5, 298.8], [554.7, 304.7], [561.4, 309.9], [564.4, 306.3]]};
 const PROJ = {"latMin": 37.23, "latMax": 37.2371, "lonMin": -76.6506, "lonMax": -76.641, "cosLat": 0.796176281680216, "scalePx": 132957.74647885046, "offX": 91.88253978229449, "offY": 48.0, "W": 1200.0, "H": 1040.0};
 const PARK_CLOSE = 22 * 60;
-const STORAGE_KEY = "bgw_ct_clean_v5";
+const STORAGE_KEY = "bgw_ct_rides_v6";
 
 function projGps(lat, lon) {
   return {
@@ -974,8 +714,7 @@ function nowMinutes() { const d = new Date(); return d.getHours() * 60 + d.getMi
 function fmtTime(mins) {
   const m = ((Math.round(mins) % 1440) + 1440) % 1440;
   let h = Math.floor(m / 60);
-  const mm = String(m % 60).padStart(2, "0");
-  return `${h % 12 || 12}:${mm} ${h >= 12 ? "PM" : "AM"}`;
+  return `${h % 12 || 12}:${String(m % 60).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
 }
 function fmtShort(mins) { return fmtTime(mins).replace(" PM", "p").replace(" AM", "a"); }
 function minsToIn(mins) {
@@ -995,17 +734,11 @@ function distAndBearing(lat1, lon1, lat2, lon2) {
 function appleWalkUrl(s) { return `https://maps.apple.com/?daddr=${s.lat},${s.lon}&dirflg=w&q=${encodeURIComponent(s.title)}`; }
 function googleWalkUrl(s) { return `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}&travelmode=walking`; }
 
-// State
 function defaultState() {
   const status = {}, dur = {};
   STOPS.forEach((s, i) => { status[s.id] = i === 0 ? "at" : "todo"; dur[s.id] = s.defaultDur; });
   const cur = nowMinutes();
-  return {
-    status, dur,
-    anchorTime: (cur >= 12*60 && cur <= 22*60) ? cur : 17*60,
-    expanded: null,
-    lastAte: 16*60 + 25
-  };
+  return { status, dur, anchorTime: (cur >= 12*60 && cur <= 22*60) ? cur : 17*60 + 10, expanded: null, lastAte: 16*60 + 25 };
 }
 function loadState() {
   try {
@@ -1015,13 +748,11 @@ function loadState() {
   return defaultState();
 }
 let state = loadState();
-let viewMode = "both";
-let showWc = false;
-let mealOpen = false;
+let viewMode = "both", showWc = false, mealOpen = false;
 let gpsWatchId = null, userGps = null, gpsError = null;
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 
-// ViewBox Pan/Zoom (native crisp SVG)
+// Native Vector ViewBox Pan & Zoom
 let vb = { x: 0, y: 0, w: PROJ.W, h: PROJ.H };
 const svgEl = document.getElementById("vecMap");
 const viewport = document.getElementById("viewport");
@@ -1031,15 +762,12 @@ function clampVB() {
   vb.x = Math.max(-30, Math.min(PROJ.W - vb.w + 30, vb.x));
   vb.y = Math.max(-30, Math.min(PROJ.H - vb.h + 30, vb.y));
 }
-function applyVB() {
-  clampVB();
-  svgEl.setAttribute("viewBox", `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
-}
+function applyVB() { clampVB(); svgEl.setAttribute("viewBox", `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`); }
 function fitMap() { vb = { x: 0, y: 0, w: PROJ.W, h: PROJ.H }; applyVB(); }
 function focusStop(id) {
   const s = STOPS.find(x => x.id === id);
   if (!s) return;
-  const z = s.zoom || 2.5;
+  const z = s.zoom || 2.8;
   vb.w = PROJ.W / z; vb.h = PROJ.H / z;
   vb.x = s.x - vb.w / 2; vb.y = s.y - vb.h / 2;
   applyVB();
@@ -1113,7 +841,7 @@ function computeSchedule() {
     if (st === "done" || st === "skip") { sched[s.id] = { arr: null, dep: null, walk: 0, isNext: false, showHit: null }; return; }
     let walk = 0;
     if (st === "at") cursor = state.anchorTime;
-    else if (prevIdx !== -1) { walk = s.walkFromPrev || 4; cursor += walk; }
+    else if (prevIdx !== -1) { walk = s.walkFromPrev || 2; cursor += walk; }
     const arr = cursor, dep = arr + d;
     let showHit = null;
     if (s.shows && s.shows.length) {
@@ -1130,7 +858,6 @@ function computeSchedule() {
     cursor = dep; prevIdx = i;
   });
 
-  // Meal Plan 90-min projections matched to active dining stops
   const meals = [], stopMeal = {};
   if (Number.isFinite(state.lastAte)) {
     const active = STOPS.filter(s => sched[s.id].arr !== null);
@@ -1150,7 +877,6 @@ function computeSchedule() {
   return { sched, endTime: cursor, meals, stopMeal };
 }
 
-// Controls
 function setStatus(id, st) {
   const idx = STOPS.findIndex(s => s.id === id);
   if (st === "at") {
@@ -1171,9 +897,9 @@ function setStatus(id, st) {
   }
   saveState(); renderAll();
 }
-function adjDur(id, delta) { state.dur[id] = Math.max(10, Math.min(90, (state.dur[id] || 30) + delta)); saveState(); renderAll(); }
+function adjDur(id, delta) { state.dur[id] = Math.max(5, Math.min(90, (state.dur[id] || 15) + delta)); saveState(); renderAll(); }
 function toggleExpand(id) { state.expanded = state.expanded === id ? null : id; saveState(); renderAll(); if (state.expanded) focusStop(id); }
-function syncNow() { const cur = nowMinutes(); state.anchorTime = (cur >= 12*60 && cur <= 22*60) ? cur : 17*60; saveState(); renderAll(); }
+function syncNow() { const cur = nowMinutes(); state.anchorTime = (cur >= 12*60 && cur <= 22*60) ? cur : 17*60 + 10; saveState(); renderAll(); }
 function tapAte() { state.lastAte = nowMinutes(); saveState(); renderAll(); }
 function setLastMealInput(v) {
   if (!v || !v.includes(":")) return;
@@ -1207,7 +933,7 @@ function toggleGps() {
     btn.classList.remove("gps-live"); txt.textContent = "GPS";
     renderAll(); return;
   }
-  if (!navigator.geolocation) { gpsError = "GPS unavailable in this browser. Use Directions on any stop."; renderAll(); return; }
+  if (!navigator.geolocation) { gpsError = "GPS unavailable here. Use Walk There on any stop."; renderAll(); return; }
   gpsError = null; btn.classList.add("gps-live"); txt.textContent = "GPS On";
   gpsWatchId = navigator.geolocation.watchPosition(
     (pos) => {
@@ -1220,7 +946,7 @@ function toggleGps() {
       gpsError = null; renderAll();
     },
     () => {
-      gpsError = "Location permission blocked here — tap Directions to open Apple Maps walking GPS.";
+      gpsError = "Location permission blocked here — tap Walk There for Apple Maps walking GPS.";
       if (gpsWatchId !== null) { navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId = null; }
       btn.classList.remove("gps-live"); txt.textContent = "GPS"; renderAll();
     },
@@ -1245,10 +971,10 @@ function renderMap(sched) {
     const d = pts.map((p, idx) => `${idx === 0 ? "M" : "L"}${p[0]},${p[1]}`).join("");
     const isNext = (i === 0);
     dyn.appendChild(el("path", {
-      d, fill: "none", stroke: "#0c0f14", "stroke-width": isNext ? "9.5" : "7", "stroke-linecap": "round", "stroke-linejoin": "round"
+      d, fill: "none", stroke: "#0c0f14", "stroke-width": isNext ? "9" : "6.5", "stroke-linecap": "round", "stroke-linejoin": "round"
     }));
     dyn.appendChild(el("path", {
-      d, fill: "none", stroke: isNext ? "#e5a93c" : "#64748b", "stroke-width": isNext ? "4.8" : "3.2",
+      d, fill: "none", stroke: isNext ? "#e5a93c" : "#64748b", "stroke-width": isNext ? "4.6" : "2.8",
       "stroke-linecap": "round", "stroke-linejoin": "round",
       "marker-end": isNext ? "url(#arr-gold)" : "url(#arr-slate)"
     }));
@@ -1256,25 +982,22 @@ function renderMap(sched) {
 
   STOPS.forEach(s => {
     const st = state.status[s.id], info = sched[s.id];
-    const g = el("g", { class: "pin-g", opacity: (st === "done" || st === "skip") ? "0.32" : "1" });
-    g.addEventListener("click", (e) => {
-      e.stopPropagation();
-      state.expanded = s.id; renderAll(); focusStop(s.id);
-    });
+    const g = el("g", { class: "pin-g", opacity: (st === "done" || st === "skip") ? "0.28" : "1" });
+    g.addEventListener("click", (e) => { e.stopPropagation(); state.expanded = s.id; renderAll(); focusStop(s.id); });
 
-    if (st === "at") g.appendChild(el("circle", { cx: s.x, cy: s.y, r: "20", fill: "none", stroke: "#e5a93c", "stroke-width": "3", class: "pulse" }));
-    const fill = st === "at" ? "#e5a93c" : st === "done" ? "#10b981" : info.isNext ? "#141922" : "#141922";
+    if (st === "at") g.appendChild(el("circle", { cx: s.x, cy: s.y, r: "18", fill: "none", stroke: "#e5a93c", "stroke-width": "2.8", class: "pulse" }));
+    const fill = st === "at" ? "#e5a93c" : st === "done" ? "#10b981" : "#141922";
     const stroke = st === "at" ? "#fff" : info.isNext ? "#e5a93c" : st === "done" ? "#34d399" : "#64748b";
     const txtCol = st === "at" ? "#0c0f14" : info.isNext ? "#f6cc78" : "#f1f5f9";
-    g.appendChild(el("circle", { cx: s.x, cy: s.y, r: "14.5", fill, stroke, "stroke-width": info.isNext || st === "at" ? "2.6" : "1.8" }));
-    g.appendChild(el("text", { x: s.x, y: s.y + 4.8, fill: txtCol, "font-size": "13", "font-weight": "800", "text-anchor": "middle" }, st === "done" ? "✓" : String(s.num)));
+    g.appendChild(el("circle", { cx: s.x, cy: s.y, r: "12.5", fill, stroke, "stroke-width": info.isNext || st === "at" ? "2.5" : "1.6" }));
+    g.appendChild(el("text", { x: s.x, y: s.y + 4, fill: txtCol, "font-size": "11", "font-weight": "800", "text-anchor": "middle" }, st === "done" ? "✓" : String(s.num)));
     dyn.appendChild(g);
   });
 
   if (userGps && userGps.inPark) {
     const ug = el("g");
-    ug.appendChild(el("circle", { cx: userGps.x, cy: userGps.y, r: "22", fill: "rgba(52,211,153,0.18)", stroke: "#34d399", "stroke-width": "1.2" }));
-    ug.appendChild(el("circle", { cx: userGps.x, cy: userGps.y, r: "8", fill: "#10b981", stroke: "#fff", "stroke-width": "2.6" }));
+    ug.appendChild(el("circle", { cx: userGps.x, cy: userGps.y, r: "20", fill: "rgba(52,211,153,0.18)", stroke: "#34d399", "stroke-width": "1.2" }));
+    ug.appendChild(el("circle", { cx: userGps.x, cy: userGps.y, r: "7.5", fill: "#10b981", stroke: "#fff", "stroke-width": "2.4" }));
     dyn.appendChild(ug);
   }
 }
@@ -1282,11 +1005,9 @@ function renderMap(sched) {
 function renderAll() {
   const { sched, endTime, meals, stopMeal } = computeSchedule();
 
-  // Header subtitle
   const over = endTime > PARK_CLOSE;
   document.getElementById("subSummary").innerHTML = `Est. exit <strong class="${over ? "warn" : ""}">${fmtTime(endTime)}</strong> · Closes 10:00 PM`;
 
-  // Meal drawer & button summary
   const mealIn = document.getElementById("lastMealInput");
   if (mealIn && Number.isFinite(state.lastAte)) mealIn.value = minsToIn(state.lastAte);
   const nextMeal = meals[0];
@@ -1295,20 +1016,16 @@ function renderAll() {
     ? meals.map(m => `<button class="meal-stop-tag ${m.late ? "late" : ""}" onclick="state.expanded='${m.stop.id}';renderAll();focusStop('${m.stop.id}')">${fmtTime(m.time)} · ${m.stop.addSpot}</button>`).join("")
     : `<span style="color:#8e9aaf;font-size:12px;">No meal windows left before ~9 PM close</span>`;
 
-  // GPS status line
   const gl = document.getElementById("gpsLine");
-  if (gpsError) {
-    gl.className = "gps-line show";
-    gl.innerHTML = `<span>${gpsError}</span>`;
-  } else if (userGps) {
+  if (gpsError) { gl.className = "gps-line show"; gl.innerHTML = `<span>${gpsError}</span>`; }
+  else if (userGps) {
     gl.className = "gps-line show";
     const n = userGps.nearest;
-    const snap = (n.feet < 350 && state.status[n.stop.id] !== "at")
-      ? `<button class="q-btn primary" onclick="setStatus('${n.stop.id}','at')">I'm at ${n.stop.title}</button>` : "";
+    const snap = (n.feet < 300 && state.status[n.stop.id] !== "at")
+      ? `<button class="q-btn primary" onclick="setStatus('${n.stop.id}','at')">I'm at ${n.stop.num}. ${n.stop.title}</button>` : "";
     gl.innerHTML = `<span>Live GPS · Nearest: <strong style="color:#fff">${n.stop.title}</strong> (${n.feet} ft ${n.dir})</span>${snap}`;
   } else { gl.className = "gps-line"; gl.innerHTML = ""; }
 
-  // Spotlight Next-Action Bar
   const atStop = STOPS.find(s => state.status[s.id] === "at");
   const nextStop = STOPS.find(s => sched[s.id].isNext);
   const target = nextStop || atStop;
@@ -1318,7 +1035,7 @@ function renderAll() {
       <div class="next-title">${nextStop ? `Next: ${nextStop.num}. ${nextStop.title}` : `At ${atStop.title}`}</div>
       <div class="next-meta">
         ${nextStop
-          ? `Leave by <strong>${fmtTime(sched[atStop ? atStop.id : nextStop.id].dep)}</strong> · ${dist ? `${dist.feet} ft ${dist.dir} (~${dist.walkMin} min walk)` : `~${sched[nextStop.id].walk} min walk`}${sched[nextStop.id].showHit ? ` · ${sched[nextStop.id].showHit.text}` : ""}`
+          ? `${nextStop.who} · Leave <strong>${fmtTime(sched[atStop ? atStop.id : nextStop.id].dep)}</strong> · ${dist ? `${dist.feet} ft ${dist.dir}` : `~${sched[nextStop.id].walk}m walk`}${sched[nextStop.id].showHit ? ` · ${sched[nextStop.id].showHit.text}` : ""}`
           : `All remaining stops complete`}
       </div>
     </div>
@@ -1331,7 +1048,6 @@ function renderAll() {
     </div>
   ` : `<div class="next-info"><div class="next-title">All stops complete</div><div class="next-meta">Head out via England before 10:00 PM</div></div>`;
 
-  // Distilled Stop List
   const list = document.getElementById("stopList");
   list.innerHTML = "";
   STOPS.forEach(s => {
@@ -1341,14 +1057,15 @@ function renderAll() {
     row.className = ["stop-row", "is-" + st, info.isNext ? "is-next" : "", isExp ? "expanded" : ""].filter(Boolean).join(" ");
 
     const timeTxt = info.arr !== null ? `${fmtShort(info.arr)}<small>${d}m</small>` : (st === "done" ? "Done" : "Skip");
+    const whoGold = s.who.includes("Both") || s.id === "turkeylegs";
     const tags = [
-      st === "at" ? `<span class="s-tag">Here</span>` : "",
-      s.id === "france" ? `<span class="s-tag">Turkey Legs</span>` : "",
+      st === "at" ? `<span class="s-tag gold">Here</span>` : `<span class="s-tag ${whoGold ? "gold" : ""}">${s.who}</span>`,
       stopMeal[s.id] ? `<span class="s-tag meal">${stopMeal[s.id]}</span>` : ""
     ].join("");
 
     const subParts = [s.area];
     if (info.showHit) subParts.push(info.showHit.text);
+    else subParts.push(s.kind);
     if (userGps) { const db = distAndBearing(userGps.lat, userGps.lon, s.lat, s.lon); subParts.push(`${db.feet} ft ${db.dir}`); }
 
     row.innerHTML = `
@@ -1368,13 +1085,12 @@ function renderAll() {
       </div>
       <div class="s-detail">
         <div class="d-line"><strong>Walk:</strong> ${s.steps.join(" ")}</div>
-        <div class="d-line"><strong>Kids (3 &amp; 5):</strong> ${s.rides}</div>
-        <div class="d-line"><strong>Food:</strong> ${s.food}</div>
+        <div class="d-line"><strong>Details:</strong> ${s.note}</div>
         <div class="d-controls">
           <a class="d-link" href="${appleWalkUrl(s)}" target="_blank" rel="noopener">Apple Maps</a>
           <a class="d-link" href="${googleWalkUrl(s)}" target="_blank" rel="noopener">Google Maps</a>
-          <button class="q-btn" onclick="adjDur('${s.id}',-10)">&minus;10m</button>
-          <button class="q-btn" onclick="adjDur('${s.id}',10)">+10m</button>
+          <button class="q-btn" onclick="adjDur('${s.id}',-5)">&minus;5m</button>
+          <button class="q-btn" onclick="adjDur('${s.id}',5)">+5m</button>
         </div>
       </div>
     `;
