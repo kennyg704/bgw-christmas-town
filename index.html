@@ -139,7 +139,7 @@
   .map-ctrl button:last-child { border-bottom: none; font-size: 11px; }
   .map-ctrl button:hover { background: rgba(255,255,255,0.08); }
   .map-wc-toggle {
-    position: absolute; bottom: 18px; left: 18px; height: 28px; padding: 0 10px; border-radius: 999px;
+    position: absolute; top: 18px; left: 18px; height: 28px; padding: 0 10px; border-radius: 999px;
     border: 1px solid rgba(255,255,255,0.14); background: rgba(12,15,20,0.86); color: #cbd5e1;
     font-size: 11.5px; font-weight: 600; cursor: pointer;
   }
@@ -224,6 +224,45 @@
   .pin-g { cursor: pointer; }
   .pulse { transform-box: fill-box; transform-origin: center; animation: pulseRing 2.2s infinite ease-out; }
   @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.85; } 100% { transform: scale(2.3); opacity: 0; } }
+
+  /* Floating Map Selection Card */
+  .map-pop {
+    display: none;
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 20;
+    background: rgba(16, 21, 30, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(229, 169, 60, 0.55);
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    gap: 10px;
+    align-items: center;
+  }
+  .map-pop.show { display: flex; flex-wrap: wrap; }
+  .mp-img { width: 64px; height: 44px; border-radius: 7px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.14); }
+  .mp-info { flex: 1; min-width: 170px; display: flex; flex-direction: column; gap: 2px; }
+  .mp-title { font-size: 13.5px; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mp-sub { font-size: 11.8px; color: #a7b4c7; }
+  .mp-acts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mp-close {
+    width: 28px; height: 28px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.14);
+    background: transparent; color: #cbd5e1; font-size: 15px; line-height: 1; cursor: pointer;
+  }
+  .mp-close:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .stop-row.is-selected {
+    background: rgba(229, 169, 60, 0.08);
+    margin: 0 -10px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border-bottom-color: transparent;
+    box-shadow: inset 0 0 0 1px rgba(229, 169, 60, 0.35);
+  }
+
 </style>
 </head>
 <body>
@@ -300,6 +339,7 @@
       <button onclick="fitMap()" aria-label="Fit park">Fit</button>
     </div>
     <button class="map-wc-toggle" id="btnWc" onclick="toggleWc()">Restrooms</button>
+        <div class="map-pop" id="mapPop" aria-live="polite"></div>
     <div class="viewport" id="viewport">
       <svg id="vecMap" viewBox="0 0 1200 1040" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -726,7 +766,7 @@
 <text x="795.8" y="453.5" fill="rgba(203,213,225,0.42)" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" paint-order="stroke" stroke="#0c0f14" stroke-width="3">ITALY</text>
 <text x="970.5" y="373.7" fill="rgba(203,213,225,0.42)" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" paint-order="stroke" stroke="#0c0f14" stroke-width="3">HOLIDAY HILLS</text>
 <text x="711.2" y="280.7" fill="rgba(203,213,225,0.42)" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" paint-order="stroke" stroke="#0c0f14" stroke-width="3">POLAR PATHWAY</text>
-<g transform="translate(46,46)"><circle r="18" fill="rgba(20,25,34,0.88)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><polygon points="0,-11 3.5,-2 0,-4.5 -3.5,-2" fill="#e5a93c"/><polygon points="0,11 3.5,2 0,4.5 -3.5,2" fill="#475569"/><text x="0" y="-14" fill="#cbd5e1" font-size="8.5" font-weight="700" text-anchor="middle">N</text></g></g>
+<g transform="translate(46,98)"><circle r="18" fill="rgba(20,25,34,0.88)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><polygon points="0,-11 3.5,-2 0,-4.5 -3.5,-2" fill="#e5a93c"/><polygon points="0,11 3.5,2 0,4.5 -3.5,2" fill="#475569"/><text x="0" y="-14" fill="#cbd5e1" font-size="8.5" font-weight="700" text-anchor="middle">N</text></g></g>
         <g id="wcLayer" style="display:none"><g><circle cx="577.7" cy="273.0" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="577.7" y="275.3" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="658.1" cy="40.8" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="658.1" y="43.099999999999994" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="201.0" cy="194.8" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="201.0" y="197.10000000000002" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="389.7" cy="159.6" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="389.7" y="161.9" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="808.0" cy="495.1" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="808.0" y="497.40000000000003" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="683.8" cy="137.8" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="683.8" y="140.10000000000002" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="286.9" cy="451.5" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="286.9" y="453.8" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="248.2" cy="567.7" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="248.2" y="570.0" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="485.7" cy="585.2" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="485.7" y="587.5" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="569.2" cy="815.0" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="569.2" y="817.3" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="533.4" cy="805.7" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="533.4" y="808.0" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="1036.9" cy="382.4" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="1036.9" y="384.7" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g><g><circle cx="237.6" cy="573.8" r="6.5" fill="#141922" stroke="#64748b" stroke-width="1"/><text x="237.6" y="576.0999999999999" fill="#cbd5e1" font-size="6" font-weight="700" text-anchor="middle">WC</text></g></g>
         <g id="dynamicLayer"></g>
       </svg>
@@ -1010,7 +1050,40 @@ function adjKid(idx, delta) {
   saveState(); renderAll();
 }
 function adjDur(id, delta) { state.dur[id] = Math.max(5, Math.min(90, (state.dur[id] || 15) + delta)); saveState(); renderAll(); }
-function toggleExpand(id) { state.expanded = state.expanded === id ? null : id; saveState(); renderAll(); if (state.expanded) focusStop(id); }
+function selectStopFromMap(id) {
+  state.expanded = id;
+  saveState();
+  renderAll();
+  focusStop(id);
+}
+function closeMapPop() {
+  state.expanded = null;
+  saveState();
+  renderAll();
+}
+function jumpToRow(id) {
+  if (viewMode === "map") setView("both");
+  state.expanded = id;
+  saveState();
+  renderAll();
+  const elRow = document.getElementById("row-" + id);
+  if (elRow) elRow.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function showOnMap(id) {
+  if (viewMode === "list") setView("both");
+  state.expanded = id;
+  saveState();
+  renderAll();
+  focusStop(id);
+  const mw = document.getElementById("mapWrap");
+  if (mw) mw.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function toggleExpand(id) {
+  state.expanded = state.expanded === id ? null : id;
+  saveState();
+  renderAll();
+  if (state.expanded) focusStop(id);
+}
 function syncNow() { const cur = nowMinutes(); state.anchorTime = (cur >= 12*60 && cur <= 22*60) ? cur : 17*60 + 15; saveState(); renderAll(); }
 function tapAte() { state.lastAte = nowMinutes(); saveState(); renderAll(); }
 function setLastMealInput(v) {
@@ -1091,16 +1164,46 @@ function renderMap(sched) {
     }));
   }
 
-  STOPS.forEach(s => {
+  // Draw unselected pins first, then selected pin on top so label never gets covered
+  const ordered = [...STOPS].sort((a, b) => (a.id === state.expanded ? 1 : 0) - (b.id === state.expanded ? 1 : 0));
+  ordered.forEach(s => {
     const st = state.status[s.id], info = sched[s.id];
-    const g = el("g", { class: "pin-g", opacity: (st === "done" || st === "skip") ? "0.28" : "1" });
-    g.addEventListener("click", (e) => { e.stopPropagation(); state.expanded = s.id; renderAll(); focusStop(s.id); });
-    if (st === "at") g.appendChild(el("circle", { cx: s.x, cy: s.y, r: "18", fill: "none", stroke: "#e5a93c", "stroke-width": "2.8", class: "pulse" }));
-    const fill = st === "at" ? "#e5a93c" : st === "done" ? "#10b981" : "#141922";
-    const stroke = st === "at" ? "#fff" : info.isNext ? "#e5a93c" : st === "done" ? "#34d399" : "#64748b";
-    const txtCol = st === "at" ? "#0c0f14" : info.isNext ? "#f6cc78" : "#f1f5f9";
-    g.appendChild(el("circle", { cx: s.x, cy: s.y, r: "12.5", fill, stroke, "stroke-width": info.isNext || st === "at" ? "2.5" : "1.6" }));
-    g.appendChild(el("text", { x: s.x, y: s.y + 4, fill: txtCol, "font-size": "11", "font-weight": "800", "text-anchor": "middle" }, st === "done" ? "✓" : String(s.num)));
+    const isSel = (state.expanded === s.id);
+    const g = el("g", { class: "pin-g", opacity: (!isSel && (st === "done" || st === "skip")) ? "0.35" : "1" });
+    const onPick = (e) => {
+      e.stopPropagation();
+      selectStopFromMap(s.id);
+    };
+    g.addEventListener("click", onPick);
+    g.addEventListener("touchend", (e) => {
+      if (!isDrag) { e.preventDefault(); onPick(e); }
+    }, { passive: false });
+
+    // Generous invisible thumb tap area
+    g.appendChild(el("circle", { cx: s.x, cy: s.y, r: "22", fill: "transparent", "pointer-events": "all" }));
+
+    if (st === "at" || isSel) {
+      g.appendChild(el("circle", { cx: s.x, cy: s.y, r: isSel ? "22" : "18", fill: "none", stroke: isSel ? "#ffffff" : "#e5a93c", "stroke-width": isSel ? "3" : "2.5", class: "pulse" }));
+    }
+    if (isSel) {
+      g.appendChild(el("circle", { cx: s.x, cy: s.y, r: "18.5", fill: "rgba(229,169,60,0.28)", stroke: "#ffffff", "stroke-width": "2.4" }));
+    }
+
+    const fill = isSel ? "#e5a93c" : st === "at" ? "#e5a93c" : st === "done" ? "#10b981" : "#141922";
+    const stroke = isSel ? "#ffffff" : st === "at" ? "#ffffff" : info.isNext ? "#e5a93c" : st === "done" ? "#34d399" : "#64748b";
+    const txtCol = (isSel || st === "at") ? "#0c0f14" : info.isNext ? "#f6cc78" : "#f1f5f9";
+    g.appendChild(el("circle", { cx: s.x, cy: s.y, r: isSel ? "15" : "12.5", fill, stroke, "stroke-width": (isSel || info.isNext || st === "at") ? "2.6" : "1.6" }));
+    g.appendChild(el("text", { x: s.x, y: s.y + 4.3, fill: txtCol, "font-size": isSel ? "12.5" : "11", "font-weight": "800", "text-anchor": "middle", "pointer-events": "none" }, st === "done" ? "✓" : String(s.num)));
+
+    // Crisp floating name callout right above the selected pin on the map
+    if (isSel) {
+      const lbl = `${s.num}. ${s.title.split(" (")[0]}`;
+      const pw = Math.max(88, lbl.length * 6.8 + 18);
+      const px = Math.min(Math.max(s.x - pw / 2, 8), PROJ.W - pw - 8);
+      const py = Math.max(8, s.y - 40);
+      g.appendChild(el("rect", { x: px, y: py, width: pw, height: 21, rx: 6, fill: "#0c0f14", stroke: "#e5a93c", "stroke-width": "1.6" }));
+      g.appendChild(el("text", { x: px + pw / 2, y: py + 14, fill: "#ffffff", "font-size": "10.5", "font-weight": "700", "text-anchor": "middle", "pointer-events": "none" }, lbl));
+    }
     dyn.appendChild(g);
   });
 
@@ -1177,7 +1280,8 @@ function renderAll() {
     const isExp = state.expanded === s.id;
     const ev = evalStopKids(s);
     const row = document.createElement("div");
-    row.className = ["stop-row", "is-" + st, info.isNext ? "is-next" : "", isExp ? "expanded" : ""].filter(Boolean).join(" ");
+    row.id = "row-" + s.id;
+    row.className = ["stop-row", "is-" + st, info.isNext ? "is-next" : "", isExp ? "expanded is-selected" : ""].filter(Boolean).join(" ");
 
     const timeTxt = info.arr !== null ? `${fmtShort(info.arr)}<small>${d}m</small>` : (st === "done" ? "Done" : "Skip");
     const tags = [
@@ -1219,6 +1323,7 @@ function renderAll() {
           <div class="d-line"><strong>Walk:</strong> ${s.steps.join(" ")}</div>
           <div class="d-line"><strong>Notes:</strong> ${s.note}</div>
           <div class="d-controls">
+            <button class="q-btn primary" onclick="showOnMap('${s.id}')">Show on Map</button>
             <a class="d-link" href="${appleWalkUrl(s)}" target="_blank" rel="noopener">Apple Maps</a>
             <a class="d-link" href="${googleWalkUrl(s)}" target="_blank" rel="noopener">Google Maps</a>
             <button class="q-btn" onclick="adjDur('${s.id}',-5)">&minus;5m</button>
@@ -1229,6 +1334,33 @@ function renderAll() {
     `;
     list.appendChild(row);
   });
+
+  // Floating Map Selection Card (synced 2-way with map pins & list rows)
+  const popEl = document.getElementById("mapPop");
+  const selStop = state.expanded ? STOPS.find(x => x.id === state.expanded) : null;
+  if (selStop) {
+    const sst = state.status[selStop.id], sinfo = sched[selStop.id], sev = evalStopKids(selStop);
+    const sTime = sinfo.arr !== null ? `${fmtTime(sinfo.arr)} (${state.dur[selStop.id] || selStop.defaultDur}m)` : (sst === "done" ? "Done" : "Skipped");
+    const sDist = userGps ? ` · ${distAndBearing(userGps.lat, userGps.lon, selStop.lat, selStop.lon).feet} ft` : "";
+    popEl.className = "map-pop show";
+    popEl.innerHTML = `
+      ${selStop.img ? `<img class="mp-img" src="${selStop.img}" alt="${selStop.title}" />` : ""}
+      <div class="mp-info">
+        <div class="mp-title">${selStop.num}. ${selStop.title} <span class="s-tag ${sev.cls}">${sev.badge}</span></div>
+        <div class="mp-sub">${sTime} · ${selStop.area}${sDist} · ${selStop.req.summary.split("·")[0].trim()}</div>
+      </div>
+      <div class="mp-acts">
+        <a class="cta-primary" style="height:31px;padding:0 11px;font-size:12px;" href="${appleWalkUrl(selStop)}" target="_blank" rel="noopener">Walk</a>
+        <button class="q-btn primary" onclick="setStatus('${selStop.id}','${sst === "at" ? "done" : "at"}')">${sst === "at" ? "Done" : "Here"}</button>
+        <button class="q-btn" onclick="setStatus('${selStop.id}','skip')">${sst === "skip" ? "Undo" : "Skip"}</button>
+        <button class="q-btn" onclick="jumpToRow('${selStop.id}')">Details</button>
+        <button class="mp-close" onclick="closeMapPop()" aria-label="Close">&times;</button>
+      </div>
+    `;
+  } else {
+    popEl.className = "map-pop";
+    popEl.innerHTML = "";
+  }
 
   renderMap(sched);
 }
