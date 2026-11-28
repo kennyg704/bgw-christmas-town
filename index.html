@@ -1323,9 +1323,20 @@ function setStatus(id, st) {
   const list = orderedStops();
   const idx = list.findIndex(s => s.id === id);
   if (st === "at") {
-    list.forEach((s, i) => { if (state.status[s.id] === "at" && s.id !== id) state.status[s.id] = i < idx ? "done" : "todo"; });
+    list.forEach(s => { if (state.status[s.id] === "at" && s.id !== id) state.status[s.id] = "done"; });
     state.status[id] = "at";
     const cur = nowMinutes(); if (cur >= 12*60 && cur <= 22*60) state.anchorTime = cur;
+    // Auto-reroute all remaining todo stops from this new 'Here' stop -> Exit (zero backtracking!)
+    const ord = list.map(s => s.id);
+    const doneIds = ord.filter(sid => sid !== id && state.status[sid] === "done");
+    const skipIds = ord.filter(sid => sid !== id && state.status[sid] === "skip");
+    const hasExit = (id !== "exit" && state.status["exit"] === "todo");
+    const remTodos = ord.filter(sid => sid !== id && sid !== "exit" && state.status[sid] === "todo");
+    const optTail = optimizePath(id, remTodos, hasExit ? "exit" : null);
+    const nextOrder = [...doneIds, id, ...optTail];
+    if (hasExit) nextOrder.push("exit");
+    nextOrder.push(...skipIds);
+    state.order = nextOrder;
     state.expanded = id;
     focusStop(id);
   } else if (st === "done") {
