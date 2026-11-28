@@ -289,6 +289,14 @@
   .w-pill:hover { background: #1e2634; color: #fff; }
   .w-pill.on { background: rgba(229,169,60,0.2); border-color: #e5a93c; color: #f6cc78; }
 
+
+  .star-btn {
+    width: 28px; height: 28px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.1);
+    background: transparent; color: #64748b; font-size: 14px; line-height: 1; cursor: pointer; flex-shrink: 0;
+  }
+  .star-btn:hover { background: rgba(255,255,255,0.06); color: #cbd5e1; }
+  .star-btn.on { background: rgba(229,169,60,0.16); border-color: rgba(229,169,60,0.5); color: #f6cc78; }
+
 </style>
 </head>
 <body>
@@ -306,6 +314,10 @@
       <button class="pill-btn" id="btnMealToggle" onclick="toggleDrawer('meal')">
         <svg class="ico" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/></svg>
         <span id="mealBtnTxt">Meal 5:55p</span>
+      </button>
+      <button class="pill-btn" id="btnReroute" onclick="rerouteSmart()" title="Optimize remaining stops to eliminate backtracking">
+        <svg class="ico" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        <span id="rerouteTxt">Reroute</span>
       </button>
       <button class="pill-btn" id="btnGps" onclick="toggleGps()">
         <svg class="ico" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
@@ -878,6 +890,7 @@ function defaultState() {
     status, dur,
     order: STOPS.map(s => s.id),
     wait: {},
+    stars: {},
     kids: [39, 44], // Default heights in inches: Age 3 (~39"), Age 5 (~44")
     anchorTime: (cur >= 12*60 && cur <= 22*60) ? cur : 17*60 + 15,
     expanded: null,
@@ -970,6 +983,7 @@ function loadState() {
         if (!Array.isArray(p.kids)) p.kids = [39, 44];
         if (!Array.isArray(p.order) || p.order.length !== STOPS.length) p.order = STOPS.map(s => s.id);
         if (!p.wait || typeof p.wait !== "object") p.wait = {};
+        if (!p.stars || typeof p.stars !== "object") p.stars = {};
         if (k !== STORAGE_KEY) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {} }
         return p;
       }
@@ -1112,20 +1126,118 @@ function moveStop(id, delta) {
   const row = document.getElementById("row-" + id);
   if (row) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
+function gpsDistFt(idA, idB) {
+  const a = STOP_BY_ID[idA], b = STOP_BY_ID[idB];
+  if (!a || !b) return 99999;
+  return distAndBearing(a.lat, a.lon, b.lat, b.lon).feet;
+}
+
+// Optimize an array of stop IDs from startId -> ... -> endId (nearest-neighbor + 2-opt) so you NEVER zigzag!
+function optimizePath(startId, middleIds, endId) {
+  if (middleIds.length <= 1) return [...middleIds];
+  // Nearest-neighbor seed starting from startId
+  const rem = new Set(middleIds);
+  const path = [];
+  let cur = startId;
+  while (rem.size > 0) {
+    let best = null, bestD = Infinity;
+    for (const id of rem) {
+      const d = cur ? gpsDistFt(cur, id) : 0;
+      if (d < bestD) { bestD = d; best = id; }
+    }
+    path.push(best);
+    rem.delete(best);
+    cur = best;
+  }
+  // 2-opt refinement minimizing total walk distance (start -> path[0..n-1] -> end)
+  function totalCost(arr) {
+    let c = 0;
+    if (startId && arr.length) c += gpsDistFt(startId, arr[0]);
+    for (let i = 0; i < arr.length - 1; i++) c += gpsDistFt(arr[i], arr[i + 1]);
+    if (endId && arr.length) c += gpsDistFt(arr[arr.length - 1], endId);
+    return c;
+  }
+  let improved = true, guard = 0;
+  while (improved && guard++ < 40) {
+    improved = false;
+    for (let i = 0; i < path.length - 1; i++) {
+      for (let j = i + 1; j < path.length; j++) {
+        const cand = [...path.slice(0, i), ...path.slice(i, j + 1).reverse(), ...path.slice(j + 1)];
+        if (totalCost(cand) + 15 < totalCost(path)) {
+          path.splice(0, path.length, ...cand);
+          improved = true;
+        }
+      }
+    }
+  }
+  return path;
+}
+
+function toggleStar(id) {
+  if (!state.stars) state.stars = {};
+  state.stars[id] = !state.stars[id];
+  if (state.stars[id] && state.status[id] === "skip") state.status[id] = "todo";
+  saveState();
+  renderAll();
+}
+
+// Make `id` your immediate next stop, AND re-optimize ALL remaining stops after `id` to eliminate backtracking!
 function makeNext(id) {
   const ord = [...((Array.isArray(state.order) && state.order.length === STOPS.length) ? state.order : STOPS.map(s => s.id))];
-  const curIdx = ord.indexOf(id);
-  if (curIdx < 0) return;
-  const atIdx = ord.findIndex(sid => state.status[sid] === "at");
-  const targetIdx = atIdx >= 0 ? atIdx + 1 : 0;
-  ord.splice(curIdx, 1);
-  const insertAt = curIdx < targetIdx ? targetIdx - 1 : targetIdx;
-  ord.splice(Math.max(0, Math.min(ord.length, insertAt)), 0, id);
-  state.order = ord;
+  if (!ord.includes(id)) return;
   if (state.status[id] === "skip") state.status[id] = "todo";
+
+  const doneIds = ord.filter(sid => sid !== id && state.status[sid] === "done");
+  const atId = ord.find(sid => sid !== id && state.status[sid] === "at");
+  const skipIds = ord.filter(sid => sid !== id && state.status[sid] === "skip");
+  const hasExit = (id !== "exit" && state.status["exit"] === "todo");
+  const otherTodos = ord.filter(sid => sid !== id && sid !== "exit" && state.status[sid] === "todo");
+
+  // Optimize everything AFTER `id` starting FROM `id` and ending at `exit`!
+  const optTail = optimizePath(id, otherTodos, hasExit ? "exit" : null);
+  const newOrder = [...doneIds];
+  if (atId) newOrder.push(atId);
+  newOrder.push(id);
+  newOrder.push(...optTail);
+  if (hasExit) newOrder.push("exit");
+  newOrder.push(...skipIds);
+
+  state.order = newOrder;
   saveState();
   renderAll();
   focusStop(id);
+}
+
+// Reroute button: if any stops are starred (★), route starred must-dos first in zero-backtrack order (and auto-skip unstarred todos so you see a clean must-do plan); if none starred, zero-backtrack optimize ALL remaining todos!
+function rerouteSmart() {
+  const ord = [...((Array.isArray(state.order) && state.order.length === STOPS.length) ? state.order : STOPS.map(s => s.id))];
+  const doneIds = ord.filter(sid => state.status[sid] === "done");
+  const atId = ord.find(sid => state.status[sid] === "at") || null;
+  const todoAll = ord.filter(sid => state.status[sid] === "todo");
+  const skipIds = ord.filter(sid => state.status[sid] === "skip");
+  const starredTodos = todoAll.filter(sid => sid !== "exit" && state.stars && state.stars[sid]);
+
+  let activePool, autoSkipped = [];
+  if (starredTodos.length > 0) {
+    activePool = starredTodos;
+    autoSkipped = todoAll.filter(sid => sid !== "exit" && !(state.stars && state.stars[sid]));
+    autoSkipped.forEach(sid => { state.status[sid] = "skip"; });
+  } else {
+    activePool = todoAll.filter(sid => sid !== "exit");
+  }
+
+  const hasExit = state.status["exit"] === "todo";
+  const optActive = optimizePath(atId || activePool[0], activePool, hasExit ? "exit" : null);
+  const newOrder = [...doneIds];
+  if (atId) newOrder.push(atId);
+  newOrder.push(...optActive);
+  if (hasExit) newOrder.push("exit");
+  newOrder.push(...autoSkipped, ...skipIds);
+
+  state.order = newOrder;
+  saveState();
+  renderAll();
+  fitMap();
 }
 
 // Schedule & Meal Engine
@@ -1447,6 +1559,13 @@ function renderAll() {
   document.getElementById("subSummary").innerHTML = `Est. exit <strong class="${over ? "warn" : ""}">${fmtTime(endTime)}</strong> · Closes 10:00 PM`;
 
   // Kids heights readout
+  const starCnt = Object.entries(state.stars || {}).filter(([id, v]) => v && state.status[id] === "todo" && id !== "exit").length;
+  const rrBtn = document.getElementById("btnReroute");
+  const rrTxt = document.getElementById("rerouteTxt");
+  if (rrTxt && rrBtn) {
+    rrTxt.textContent = starCnt > 0 ? `Reroute ★ (${starCnt})` : "Reroute";
+    rrBtn.classList.toggle("active", starCnt > 0);
+  }
   document.getElementById("kidsBtnTxt").textContent = `${state.kids[0]}" & ${state.kids[1]}"`;
   document.getElementById("kid0Val").textContent = `${state.kids[0]}"`;
   document.getElementById("kid1Val").textContent = `${state.kids[1]}"`;
@@ -1535,6 +1654,7 @@ function renderAll() {
           <div class="s-sub">${subParts.join(" · ")}</div>
         </div>
         <div class="s-quick">
+          ${st !== "done" ? `<button class="star-btn ${(state.stars && state.stars[s.id]) ? "on" : ""}" onclick="toggleStar('${s.id}')" title="Star as must-do">${(state.stars && state.stars[s.id]) ? "★" : "☆"}</button>` : ""}
           ${st === "done" || st === "skip"
             ? `<button class="q-btn" onclick="setStatus('${s.id}','${st}')">Undo</button>`
             : `<button class="q-btn ${st === "at" ? "primary" : ""}" onclick="setStatus('${s.id}','${st === "at" ? "done" : "at"}')">${st === "at" ? "Done" : "Here"}</button>
