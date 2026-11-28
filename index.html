@@ -1120,7 +1120,18 @@ function moveStop(id, delta) {
   const ni = idx + delta;
   if (idx < 0 || ni < 0 || ni >= ord.length) return;
   [ord[idx], ord[ni]] = [ord[ni], ord[idx]];
-  state.order = ord;
+  // Lock everything up through the nudged position `ni`, and zero-backtrack re-optimize all remaining todo stops after it!
+  const head = ord.slice(0, ni + 1);
+  const tail = ord.slice(ni + 1);
+  const tailDone = tail.filter(sid => state.status[sid] === "done");
+  const tailSkip = tail.filter(sid => state.status[sid] === "skip");
+  const tailHasExit = tail.includes("exit") && state.status["exit"] === "todo";
+  const tailTodos = tail.filter(sid => sid !== "exit" && state.status[sid] === "todo");
+  const optTail = optimizePath(id, tailTodos, tailHasExit ? "exit" : null);
+  const rebuilt = [...head, ...optTail];
+  if (tailHasExit) rebuilt.push("exit");
+  rebuilt.push(...tailDone, ...tailSkip);
+  state.order = rebuilt;
   saveState();
   renderAll();
   const row = document.getElementById("row-" + id);
