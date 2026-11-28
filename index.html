@@ -804,7 +804,7 @@
   <footer class="footer-bar">
     <span>Closes 10:00 PM · Tap any ride for photo, height rules &amp; GPS</span>
     <span style="display:flex;gap:12px;">
-      <button class="text-btn" id="btnShare" onclick="copyShareLink()">Copy live link</button>
+      <button class="text-btn" id="btnShare" onclick="copyShareLink()">Share live link</button>
       <button class="text-btn" onclick="syncNow()">Sync clock</button>
       <button class="text-btn" onclick="resetAll()">Reset</button>
     </span>
@@ -885,9 +885,68 @@ function defaultState() {
   };
 }
 
+const ST_CODE = { todo: "t", at: "a", done: "d", skip: "s" };
+const CODE_ST = { t: "todo", a: "at", d: "done", s: "skip" };
+const IDX_TO_ID = STOPS.map(s => s.id);
+const ID_TO_IDX = Object.fromEntries(STOPS.map((s, i) => [s.id, i]));
+
+function encodeCompactState(st) {
+  const ord = (Array.isArray(st.order) && st.order.length === STOPS.length) ? st.order : IDX_TO_ID;
+  const oStr = ord.map(id => ID_TO_IDX[id].toString(16)).join("");
+  const sStr = IDX_TO_ID.map(id => ST_CODE[st.status[id]] || "t").join("");
+  const wPairs = Object.entries(st.wait || {}).filter(([,v]) => v !== undefined).map(([id,v]) => `${ID_TO_IDX[id].toString(16)}:${v}`).join(",");
+  const p = new URLSearchParams();
+  p.set("t", String(Math.round(st.anchorTime)));
+  p.set("m", String(Math.round(st.lastAte)));
+  p.set("k", `${st.kids[0]},${st.kids[1]}`);
+  p.set("s", sStr);
+  if (oStr !== IDX_TO_ID.map((_, i) => i.toString(16)).join("")) p.set("o", oStr);
+  if (wPairs) p.set("w", wPairs);
+  return p.toString();
+}
+
+function decodeCompactState(qs) {
+  const p = new URLSearchParams(qs);
+  const sStr = p.get("s");
+  if (!sStr || sStr.length !== STOPS.length) return null;
+  const base = defaultState();
+  for (let i = 0; i < STOPS.length; i++) {
+    base.status[IDX_TO_ID[i]] = CODE_ST[sStr[i]] || "todo";
+  }
+  const t = Number(p.get("t")); if (Number.isFinite(t)) base.anchorTime = t;
+  const m = Number(p.get("m")); if (Number.isFinite(m)) base.lastAte = m;
+  const k = (p.get("k") || "").split(",").map(Number);
+  if (k.length === 2 && Number.isFinite(k[0]) && Number.isFinite(k[1])) base.kids = k;
+  const o = p.get("o");
+  if (o && o.length === STOPS.length) {
+    const mapped = [...o].map(ch => IDX_TO_ID[parseInt(ch, 16)]).filter(Boolean);
+    if (mapped.length === STOPS.length) base.order = mapped;
+  }
+  const w = p.get("w");
+  if (w) {
+    w.split(",").forEach(pair => {
+      const [hx, val] = pair.split(":");
+      const id = IDX_TO_ID[parseInt(hx, 16)];
+      const n = Number(val);
+      if (id && Number.isFinite(n)) {
+        base.wait[id] = n;
+        base.dur[id] = n + (id === "train" ? 20 : id === "dragons" ? 15 : id === "festhaus" ? 30 : 5);
+      }
+    });
+  }
+  return base;
+}
+
 function loadState() {
-  // First check URL hash #s=... for shared state!
+  // Check clean query ?s=... or legacy #s=...
   try {
+    if (location.search && location.search.includes("s=")) {
+      const dec = decodeCompactState(location.search.slice(1));
+      if (dec) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(dec)); } catch (e) {}
+        return dec;
+      }
+    }
     if (location.hash && location.hash.startsWith("#s=")) {
       const obj = JSON.parse(atob(decodeURIComponent(location.hash.slice(3))));
       if (obj && obj.status && obj.dur) {
@@ -912,25 +971,37 @@ function loadState() {
   } catch (e) {}
   return defaultState();
 }
-function freshAnchor(t) { const c = nowMinutes(); return (c >= 12*60 && c <= 22*60 && (!t || t < c)) ? c : (t || 17*60+38); }
 
-let state = loadState(); state.anchorTime = freshAnchor(state.anchorTime);
+let state = loadState();
 let viewMode = "both", showWc = false, openDrawer = null;
 let gpsWatchId = null, userGps = null, gpsError = null;
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 
-function copyShareLink() {
+async function copyShareLink() {
+  const baseUrl = (location.protocol === "http:" || location.protocol === "https:")
+    ? (location.origin + location.pathname)
+    : "https://kennyg704.github.io/bgw-christmas-town/";
+  const url = baseUrl + "?" + encodeCompactState(state);
+  const btn = document.getElementById("btnShare");
   try {
-    const compact = { status: state.status, dur: state.dur, wait: state.wait, order: state.order, kids: state.kids, anchorTime: state.anchorTime, lastAte: state.lastAte };
-    const hash = "#s=" + encodeURIComponent(btoa(JSON.stringify(compact)));
-    const url = location.origin + location.pathname + hash;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url);
+    if (navigator.share) {
+      await navigator.share({ title: "Christmas Town Live Plan", url });
+      btn.textContent = "Shared!";
+      setTimeout(() => { btn.textContent = "Share live link"; }, 2000);
+      return;
     }
-    const btn = document.getElementById("btnShare");
-    btn.textContent = "Link copied!";
-    setTimeout(() => { btn.textContent = "Copy live link"; }, 2000);
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = "Link copied!";
+      setTimeout(() => { btn.textContent = "Share live link"; }, 2000);
+      return;
+    }
   } catch (e) {}
+  window.prompt("Copy this live plan link:", url);
 }
 
 // Native Vector ViewBox Pan & Zoom
