@@ -197,10 +197,21 @@
   .stop-row.expanded .s-detail { display: flex; flex-wrap: wrap; align-items: flex-start; }
   .d-photo { width: 220px; height: 132px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255,255,255,0.12); flex-shrink: 0; background: #141922; }
   .d-body { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 6px; }
-  @media (max-width: 560px) {
+  @media (max-width: 600px) {
+    .shell { padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
+    .s-top { flex-wrap: wrap; align-items: flex-start; row-gap: 8px; }
+    .s-thumb-wrap { order: 1; }
+    .s-main { order: 2; flex: 1 1 calc(100% - 76px); }
+    .s-time {
+      order: 3; width: auto; text-align: left;
+      display: inline-flex; align-items: baseline; gap: 6px;
+      padding-top: 5px;
+    }
+    .s-time small { display: inline; }
+    .s-quick { order: 4; margin-left: auto; }
     .s-detail { padding-left: 0; }
     .d-photo { width: 100%; height: 165px; }
-    .s-sub { white-space: normal; }
+    .s-sub { white-space: normal; line-height: 1.35; }
   }
   .d-line strong { color: var(--foreground, #f2f4f8); font-weight: 600; }
   .d-kids { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
@@ -1747,8 +1758,7 @@ function renderAll() {
 
     const subParts = [s.area];
     if (info.showHit) subParts.push(info.showHit.text);
-    else subParts.push(s.req.summary.split("·")[0].trim());
-    if (info.arr !== null && info.usedWait > 0) subParts.push(info.isEst ? `~${info.usedWait}m est. line` : `${info.usedWait}m line`);
+    if (info.arr !== null && info.usedWait > 0) subParts.push(info.isEst ? `~${info.usedWait}m est.` : `${info.usedWait}m line`);
     if (userGps) { const db = distAndBearing(userGps.lat, userGps.lon, s.lat, s.lon); subParts.push(`${db.feet} ft ${db.dir}`); }
 
     row.innerHTML = `
