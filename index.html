@@ -1361,15 +1361,20 @@ function computeSchedule() {
       if (!sh.times.length) {
         showHit = { text: sh.name, missed: false, wait: 0 };
       } else {
-        const showDur = s.id === "otannenbaum" ? 10 : 25;
-        const hit = sh.times.find(t => t >= arr - 5);
+        const showDur = s.id === "otannenbaum" ? 10 : 30;
+        // Recognize an in-progress show (e.g. arriving at 7:18 PM during the 7:00 PM Festhaus show!)
+        const inProg = sh.times.find(t => arr >= t && arr < t + showDur - 3);
+        const hit = inProg !== undefined ? inProg : sh.times.find(t => t >= arr - 5);
         if (hit !== undefined) {
+          const isLiveNow = (inProg !== undefined);
           const wait = Math.max(0, hit - arr);
-          // Stay until the show finishes! (Unless it's a pure dining/exit stop and wait > 75m)
-          const waitLimit = (s.id === "festhaus" || s.id === "marcopolo" || s.id === "exit") ? 55 : 90;
-          if (wait <= waitLimit) {
+          const waitLimit = (s.id === "festhaus" || s.id === "marcopolo" || s.id === "exit") ? 40 : 75;
+          if (isLiveNow) {
             dep = Math.max(dep, hit + showDur);
-            const warnWait = (s.id === "festhaus") ? (wait > 40) : (wait > 20);
+            showHit = { text: `${sh.name} ${fmtShort(hit)} (in progress)`, missed: false, wait: 0, warnWait: false };
+          } else if (wait <= waitLimit) {
+            dep = Math.max(dep, hit + showDur);
+            const warnWait = (s.id === "festhaus") ? (wait > 35) : (wait > 20);
             showHit = {
               text: warnWait ? `${sh.name} ${fmtShort(hit)} (${wait}m wait)` : `${sh.name} ${fmtShort(hit)}`,
               missed: false,
@@ -1377,7 +1382,7 @@ function computeSchedule() {
               warnWait
             };
           } else {
-            showHit = { text: `Next ${sh.name} ${fmtShort(hit)} (${wait}m later)`, missed: true, wait, warnWait: true };
+            showHit = { text: `Next ${sh.name} ${fmtShort(hit)} (${wait}m later)`, missed: false, wait, warnWait: false };
           }
         } else {
           showHit = { text: `${sh.name} ended`, missed: true, wait: 0, warnWait: false };
