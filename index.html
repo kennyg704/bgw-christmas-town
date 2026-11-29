@@ -297,6 +297,16 @@
   .star-btn:hover { background: rgba(255,255,255,0.06); color: #cbd5e1; }
   .star-btn.on { background: rgba(229,169,60,0.16); border-color: rgba(229,169,60,0.5); color: #f6cc78; }
 
+
+  .group-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; padding: 10px 4px; margin-top: 8px;
+    border: none; border-bottom: 1px solid var(--border, rgba(255,255,255,0.08));
+    background: transparent; color: var(--muted-foreground, #8a97ab);
+    font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .group-toggle:hover { color: var(--foreground, #f2f4f8); }
+
 </style>
 </head>
 <body>
@@ -1004,7 +1014,7 @@ function loadState() {
 }
 
 let state = loadState();
-let viewMode = "both", showWc = false, openDrawer = null;
+let viewMode = "both", showWc = false, openDrawer = null, showDone = false, showSkip = false;
 let gpsWatchId = null, userGps = null, gpsError = null;
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -1714,7 +1724,8 @@ function renderAll() {
   // Ride-by-Ride List with Photos + Live Kid Eligibility
   const list = document.getElementById("stopList");
   list.innerHTML = "";
-  listOrd.forEach((s, idx) => {
+
+  function makeStopRow(s, idx) {
     const st = state.status[s.id], info = sched[s.id], d = state.dur[s.id] || s.defaultDur;
     const isExp = state.expanded === s.id;
     const ev = evalStopKids(s);
@@ -1782,8 +1793,39 @@ function renderAll() {
         </div>
       </div>
     `;
-    list.appendChild(row);
+    return row;
+  }
+
+  const activeRows = [], doneRows = [], skipRows = [];
+  listOrd.forEach((s, idx) => {
+    const st = state.status[s.id];
+    if (st === "done") doneRows.push([s, idx]);
+    else if (st === "skip") skipRows.push([s, idx]);
+    else activeRows.push([s, idx]);
   });
+
+  // 1. Active ('Here' & 'Up Next') stops right at the top!
+  activeRows.forEach(([s, idx]) => list.appendChild(makeStopRow(s, idx)));
+
+  // 2. Collapsible Completed drawer at the bottom
+  if (doneRows.length) {
+    const btn = document.createElement("button");
+    btn.className = "group-toggle";
+    btn.onclick = () => { showDone = !showDone; renderAll(); };
+    btn.innerHTML = `<span>Completed (${doneRows.length})</span><span>${showDone ? "Hide ▴" : "Show ▾"}</span>`;
+    list.appendChild(btn);
+    if (showDone) doneRows.forEach(([s, idx]) => list.appendChild(makeStopRow(s, idx)));
+  }
+
+  // 3. Collapsible Skipped drawer at the bottom
+  if (skipRows.length) {
+    const btn = document.createElement("button");
+    btn.className = "group-toggle";
+    btn.onclick = () => { showSkip = !showSkip; renderAll(); };
+    btn.innerHTML = `<span>Skipped (${skipRows.length})</span><span>${showSkip ? "Hide ▴" : "Show ▾"}</span>`;
+    list.appendChild(btn);
+    if (showSkip) skipRows.forEach(([s, idx]) => list.appendChild(makeStopRow(s, idx)));
+  }
 
   // Floating Map Selection Card (synced 2-way with map pins & list rows)
   const popEl = document.getElementById("mapPop");
