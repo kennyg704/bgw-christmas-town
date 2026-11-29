@@ -1200,7 +1200,6 @@ function optimizePath(startId, middleIds, endId) {
       // Small preference for lower estimated queue times (e.g. Train/Santa after 8 PM)
       penalty += (hasManual ? state.wait[id] : estW) * 18;
       if (state.stars && state.stars[id]) {
-        penalty += i * 260; // pull starred must-dos earlier without killing nearby rides
         if (clock > PARK_CLOSE - 15) penalty += 20000;
       }
 
