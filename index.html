@@ -818,6 +818,7 @@
     <span>Closes 10:00 PM · Tap any ride for photo, height rules &amp; GPS</span>
     <span style="display:flex;gap:12px;">
       <button class="text-btn" id="btnShare" onclick="copyShareLink()">Share live link</button>
+      <button class="text-btn" onclick="unskipAll()">Restore skipped</button>
       <button class="text-btn" onclick="syncNow()">Sync clock</button>
       <button class="text-btn" onclick="resetAll()">Reset</button>
     </span>
@@ -1188,6 +1189,10 @@ function optimizePath(startId, middleIds, endId) {
         : (estW > 0 ? (estW + rideTimeFor(s)) : s.defaultDur);
       // Small preference for lower estimated queue times (e.g. Train/Santa after 8 PM)
       penalty += (hasManual ? state.wait[id] : estW) * 18;
+      if (state.stars && state.stars[id]) {
+        penalty += i * 260; // pull starred must-dos earlier without killing nearby rides
+        if (clock > PARK_CLOSE - 15) penalty += 20000;
+      }
 
       let dep = clock + d;
       if (s.shows && s.shows.length && s.shows[0].times && s.shows[0].times.length) {
@@ -1289,36 +1294,31 @@ function makeNext(id) {
   focusStop(id);
 }
 
-// Reroute button: if any stops are starred (★), route starred must-dos first in zero-backtrack order (and auto-skip unstarred todos so you see a clean must-do plan); if none starred, zero-backtrack optimize ALL remaining todos!
+// Reroute button: NEVER auto-skips anything! Optimizes ALL remaining active stops (prioritizing ★ starred stops earlier & preventing them from slipping past close).
 function rerouteSmart() {
   const ord = [...((Array.isArray(state.order) && state.order.length === STOPS.length) ? state.order : STOPS.map(s => s.id))];
   const doneIds = ord.filter(sid => state.status[sid] === "done");
   const atId = ord.find(sid => state.status[sid] === "at") || null;
-  const todoAll = ord.filter(sid => state.status[sid] === "todo");
   const skipIds = ord.filter(sid => state.status[sid] === "skip");
-  const starredTodos = todoAll.filter(sid => sid !== "exit" && state.stars && state.stars[sid]);
-
-  let activePool, autoSkipped = [];
-  if (starredTodos.length > 0) {
-    activePool = starredTodos;
-    autoSkipped = todoAll.filter(sid => sid !== "exit" && !(state.stars && state.stars[sid]));
-    autoSkipped.forEach(sid => { state.status[sid] = "skip"; });
-  } else {
-    activePool = todoAll.filter(sid => sid !== "exit");
-  }
-
+  const activePool = ord.filter(sid => sid !== "exit" && state.status[sid] === "todo");
   const hasExit = state.status["exit"] === "todo";
+
   const optActive = optimizePath(atId || activePool[0], activePool, hasExit ? "exit" : null);
   const newOrder = [...doneIds];
   if (atId) newOrder.push(atId);
   newOrder.push(...optActive);
   if (hasExit) newOrder.push("exit");
-  newOrder.push(...autoSkipped, ...skipIds);
+  newOrder.push(...skipIds);
 
   state.order = newOrder;
   saveState();
   renderAll();
   fitMap();
+}
+function unskipAll() {
+  STOPS.forEach(s => { if (state.status[s.id] === "skip") state.status[s.id] = "todo"; });
+  saveState();
+  rerouteSmart();
 }
 
 // Schedule & Meal Engine
